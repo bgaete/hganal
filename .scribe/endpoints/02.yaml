@@ -1,0 +1,147 @@
+name: 'Pavilion Requests'
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/v1/pavilion-requests/verification/discount-anesthesia
+    metadata:
+      title: 'Discount Anesthesia'
+      description: 'Returns total of anesthesia discount from surgeries ids, If everything is okay, you''ll get a 200 OK response.'
+      authenticated: true
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      surgeries_ids:
+        name: surgeries_ids
+        description: 'The arrays of ids of surgeries.'
+        required: false
+        example:
+          - 3
+        type: 'integer[]'
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/v1/pavilion-requests/verification/discount-room
+    metadata:
+      title: 'Discount Room'
+      description: 'Returns total of room discount from surgeries ids and room type, If everything is okay, you''ll get a 200 OK response.'
+      authenticated: true
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      surgeries_ids:
+        name: surgeries_ids
+        description: 'The arrays of ids of surgeries.'
+        required: false
+        example:
+          - 20
+        type: 'integer[]'
+      room_type:
+        name: room_type
+        description: 'be INDIVIDUAL or SHARED.'
+        required: false
+        example: doloremque
+        type: Can
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/v1/pavilion-requests/verification/discount-ambulatory
+    metadata:
+      title: 'Discount Ambulatory'
+      description: 'Returns total of ambulatory discount from surgeries ids, If everything is okay, you''ll get a 200 OK response.'
+      authenticated: true
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      surgeries_ids:
+        name: surgeries_ids
+        description: 'The arrays of ids of surgeries.'
+        required: false
+        example:
+          - 4
+        type: 'integer[]'
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/v1/pavilion-requests/verification/totals
+    metadata:
+      title: Totals
+      description: 'Returns total of all operations from surgeries, If everything is okay, you''ll get a 200 OK response.'
+      authenticated: true
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      surgeries_ids:
+        name: surgeries_ids
+        description: 'The arrays of ids of surgeries.'
+        required: true
+        example:
+          - 7
+        type: 'integer[]'
+      require_anesthesia:
+        name: require_anesthesia
+        description: 'If require anesthesia.'
+        required: true
+        example: false
+        type: boolean
+      is_ambulatory:
+        name: is_ambulatory
+        description: 'If is hospitalized.'
+        required: true
+        example: true
+        type: boolean
+      room_type:
+        name: room_type
+        description: 'optional Can be INDIVIDUAL or SHARED.'
+        required: false
+        example: velit
+        type: string
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/v1/pavilion-requests/verification/calculate-time-box
+    metadata:
+      title: 'Calculate Time Boxes'
+      description: 'Returns total of the time boxes, If everything is okay, you''ll get a 200 OK response.'
+      authenticated: true
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      surgeries_ids:
+        name: surgeries_ids
+        description: 'The arrays of ids of surgeries.'
+        required: true
+        example:
+          - 11
+        type: 'integer[]'
+    responses: []
+    responseFields: []

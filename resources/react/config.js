@@ -1,0 +1,10 @@
+export const APP_CONFIG = {
+    APP_NAME: 'Clínica Huinganal',
+    APP_DESCRIPTION: 'Sistema de Solicitud de Pabellones',
+};
+
+export const LOCAL_STORAGE_ENCRYPT = {
+    AUTH: '_CLINICA_HUINGANAL_UT_1fc24ed47d933c44a10d7fd086d66b02',
+    AUTH_TOKEN: '_CLINICA_HUINGANAL_UTK_c2c9e1c13b963e048453f8522ae1418b',
+    AUTH_TYPE: '_CLINICA_HUINGANAL_UTP_b2090e7b0d2c05b609d2790a8b5b555b',
+};

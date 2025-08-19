@@ -1,0 +1,773 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "localhost"
+        }
+    ],
+    "info": {
+        "name": "Huinganal API DOCS",
+        "_postman_id": "406e52bc-c864-4615-acab-3d7418d1b72d",
+        "description": "Huinganal API DOCS",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Admin - Pavilion Requests",
+            "description": "",
+            "item": [
+                {
+                    "name": "Pavilion Requests",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/pavilion-requests",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/admin\/pavilion-requests"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Returns a list of all pavilion request, If everything is okay, you'll get a 200 OK response."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"status\":\"success\",\"title\":\"OK\",\"message\":null,\"data\":{\"pavilion_requests\":[]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Reject Pavilion Request",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/pavilion-requests\/reject",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/admin\/pavilion-requests\/reject"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"pavilion_request_id\":\"rerum\",\"request_status_message\":\"dolor\"}"
+                        },
+                        "description": "Allow reject a pavilion request, If everything is okay, you'll get a 200 OK response."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Accept Pavilion Request",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/pavilion-requests\/accept",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/admin\/pavilion-requests\/accept"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"pavilion_request_id\":\"harum\"}"
+                        },
+                        "description": "Allow accept a pavilion request, If everything is okay, you'll get a 200 OK response."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Endpoints",
+            "description": "",
+            "item": [
+                {
+                    "name": "api\/v1\/auth\/login\/admin",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/auth\/login\/admin",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/auth\/login\/admin"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "api\/v1\/pavilion-requests\/resources",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/resources",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/resources"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"status\":\"success\",\"title\":\"OK\",\"message\":null,\"data\":{\"pavilions\":[{\"id\":1,\"code\":\"PAB-01\",\"name\":\"Pabell\\u00f3n 1\",\"description\":\"Example 1\",\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":2,\"code\":\"PAB-02\",\"name\":\"Pabell\\u00f3n 2\",\"description\":\"Example 2\",\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":3,\"code\":\"PAB-03\",\"name\":\"Pabell\\u00f3n 3\",\"description\":\"Example 3\",\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":4,\"code\":\"PAB-04\",\"name\":\"Pabell\\u00f3n 4\",\"description\":\"Example 4\",\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"}],\"surgeries\":[{\"id\":1,\"code\":\"1001\",\"iso\":\"ISO-1001\",\"name\":\"Blefaroplast\\u00eda inferior bilateral con anestesia general\",\"time_block\":\"01:30:00\",\"price_ambulatory\":700000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":2,\"code\":\"1002\",\"iso\":\"ISO-1002\",\"name\":\"Blefaroplast\\u00eda superior bilateral con anestesia general\",\"time_block\":\"01:30:00\",\"price_ambulatory\":700000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":3,\"code\":\"1003\",\"iso\":\"ISO-1003\",\"name\":\"Blefaroplast\\u00eda 4 parpados bilateral con anestesia general\",\"time_block\":\"02:30:00\",\"price_ambulatory\":950000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":350000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":4,\"code\":\"1004\",\"iso\":\"ISO-1004\",\"name\":\"Lifting completo\",\"time_block\":\"04:30:00\",\"price_ambulatory\":null,\"price_individual_room\":1700000,\"price_shared_room\":1500000,\"price_anesthetist\":600000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":5,\"code\":\"1005\",\"iso\":\"ISO-1005\",\"name\":\"Minilifting\",\"time_block\":\"03:00:00\",\"price_ambulatory\":null,\"price_individual_room\":1400000,\"price_shared_room\":1200000,\"price_anesthetist\":450000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":6,\"code\":\"1006\",\"iso\":\"ISO-1006\",\"name\":\"Lifting Cuello\",\"time_block\":\"03:30:00\",\"price_ambulatory\":950000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":450000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":7,\"code\":\"1007\",\"iso\":\"ISO-1007\",\"name\":\"Implante ment\\u00f3n\",\"time_block\":\"02:00:00\",\"price_ambulatory\":650000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":8,\"code\":\"1008\",\"iso\":\"ISO-1008\",\"name\":\"Rinoplast\\u00eda\",\"time_block\":\"01:30:00\",\"price_ambulatory\":950000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":9,\"code\":\"1009\",\"iso\":\"ISO-1009\",\"name\":\"Rinoseptoplast\\u00eda\",\"time_block\":\"02:00:00\",\"price_ambulatory\":1100000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":10,\"code\":\"1010\",\"iso\":\"ISO-1010\",\"name\":\"Otoplast\\u00eda\",\"time_block\":\"02:30:00\",\"price_ambulatory\":600000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":11,\"code\":\"1011\",\"iso\":\"ISO-1011\",\"name\":\"Bolas Bichat\",\"time_block\":\"01:30:00\",\"price_ambulatory\":600000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":250000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":12,\"code\":\"1012\",\"iso\":\"ISO-1012\",\"name\":\"Lipoinyecci\\u00f3n Facial\",\"time_block\":\"01:00:00\",\"price_ambulatory\":600000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":250000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":13,\"code\":\"2001\",\"iso\":\"ISO-2001\",\"name\":\"Abdominoplast\\u00eda\",\"time_block\":\"02:30:00\",\"price_ambulatory\":null,\"price_individual_room\":1650000,\"price_shared_room\":1450000,\"price_anesthetist\":400000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":14,\"code\":\"2002\",\"iso\":\"ISO-2002\",\"name\":\"Abdominoplast\\u00eda Flor de Lis\",\"time_block\":\"03:00:00\",\"price_ambulatory\":null,\"price_individual_room\":1750000,\"price_shared_room\":1550000,\"price_anesthetist\":450000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":15,\"code\":\"2003\",\"iso\":\"ISO-2003\",\"name\":\"Abdominoplast\\u00eda Circunferencial\",\"time_block\":\"04:00:00\",\"price_ambulatory\":null,\"price_individual_room\":2700000,\"price_shared_room\":2500000,\"price_anesthetist\":550000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":16,\"code\":\"2004\",\"iso\":\"ISO-2004\",\"name\":\"Miniabdominoplast\\u00eda\",\"time_block\":\"02:30:00\",\"price_ambulatory\":1150000,\"price_individual_room\":1550000,\"price_shared_room\":1350000,\"price_anesthetist\":400000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":17,\"code\":\"2005\",\"iso\":\"ISO-2005\",\"name\":\"Resecci\\u00f3n cicatriz abdominal\",\"time_block\":\"02:30:00\",\"price_ambulatory\":800000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":250000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":18,\"code\":\"2006\",\"iso\":\"ISO-2006\",\"name\":\"Correcci\\u00f3n cicatriz\",\"time_block\":\"02:00:00\",\"price_ambulatory\":650000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":250000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":19,\"code\":\"2007\",\"iso\":\"ISO-2007\",\"name\":\"Ginecomast\\u00eda (4)\",\"time_block\":\"03:00:00\",\"price_ambulatory\":1100000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":20,\"code\":\"2008\",\"iso\":\"ISO-2008\",\"name\":\"Implante Gl\\u00fateo\",\"time_block\":\"04:00:00\",\"price_ambulatory\":1000000,\"price_individual_room\":1400000,\"price_shared_room\":1200000,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":21,\"code\":\"2009\",\"iso\":\"ISO-2009\",\"name\":\"Retiro Implante Gl\\u00fateo\",\"time_block\":\"02:30:00\",\"price_ambulatory\":750000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":250000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":22,\"code\":\"2010\",\"iso\":\"ISO-2010\",\"name\":\"Lipectom\\u00eda y\\\/o Lifting de Muslos\",\"time_block\":\"02:30:00\",\"price_ambulatory\":1100000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":23,\"code\":\"2011\",\"iso\":\"ISO-2011\",\"name\":\"Lipectom\\u00eda y\\\/o Lifting de Brazos (Braqueoplast\\u00eda)\",\"time_block\":\"02:30:00\",\"price_ambulatory\":950000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":24,\"code\":\"2012\",\"iso\":\"ISO-2012\",\"name\":\"Implante Pantorrilla\",\"time_block\":\"03:30:00\",\"price_ambulatory\":900000,\"price_individual_room\":1300000,\"price_shared_room\":1100000,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":25,\"code\":\"2013\",\"iso\":\"ISO-2013\",\"name\":\"Retiro Implante Pantorrilla\",\"time_block\":\"02:30:00\",\"price_ambulatory\":750000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":26,\"code\":\"2014\",\"iso\":\"ISO-2014\",\"name\":\"Hernia Umbilical en Abdominoplast\\u00eda\",\"time_block\":\"01:30:00\",\"price_ambulatory\":390000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":150000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":27,\"code\":\"2015\",\"iso\":\"ISO-2015\",\"name\":\"Hernia Umbilical\",\"time_block\":\"01:30:00\",\"price_ambulatory\":950000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":28,\"code\":\"2016\",\"iso\":\"ISO-2016\",\"name\":\"Hernia Inguinal\",\"time_block\":\"01:30:00\",\"price_ambulatory\":950000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":29,\"code\":\"2017\",\"iso\":\"ISO-2017\",\"name\":\"Lipoinyecci\\u00f3n Grasa Gl\\u00fatea en Lipoaspiraci\\u00f3n\",\"time_block\":\"02:00:00\",\"price_ambulatory\":200000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":0,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":2,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":30,\"code\":\"3001\",\"iso\":\"ISO-3001\",\"name\":\"Liposucci\\u00f3n Menor\",\"time_block\":\"01:30:00\",\"price_ambulatory\":800000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":3,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":31,\"code\":\"3002\",\"iso\":\"ISO-3002\",\"name\":\"Liposucci\\u00f3n Mediana\",\"time_block\":\"02:30:00\",\"price_ambulatory\":1000000,\"price_individual_room\":1400000,\"price_shared_room\":1200000,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":3,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":32,\"code\":\"3003\",\"iso\":\"ISO-3003\",\"name\":\"Liposucci\\u00f3n Mayor\",\"time_block\":\"03:30:00\",\"price_ambulatory\":1200000,\"price_individual_room\":1600000,\"price_shared_room\":1400000,\"price_anesthetist\":425000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":3,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":33,\"code\":\"3004\",\"iso\":\"ISO-3004\",\"name\":\"Liposucci\\u00f3n de Papada o axila o rodillas (cirug\\u00eda \\u00fanica)\",\"time_block\":\"01:00:00\",\"price_ambulatory\":700000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":3,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":34,\"code\":\"3005\",\"iso\":\"ISO-3005\",\"name\":\"Liposucci\\u00f3n de Muslos (cirug\\u00eda \\u00fanica)\",\"time_block\":\"02:00:00\",\"price_ambulatory\":800000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":3,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":35,\"code\":\"3006\",\"iso\":\"ISO-3006\",\"name\":\"Liposucci\\u00f3n de Brazos (cirug\\u00eda \\u00fanica)\",\"time_block\":\"01:30:00\",\"price_ambulatory\":750000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":3,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":36,\"code\":\"4001\",\"iso\":\"ISO-4001\",\"name\":\"Implante de pr\\u00f3tesis mamarias\",\"time_block\":\"02:00:00\",\"price_ambulatory\":900000,\"price_individual_room\":1300000,\"price_shared_room\":1100000,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":4,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":37,\"code\":\"4002\",\"iso\":\"ISO-4002\",\"name\":\"Pexia mamaria (2) (4)\",\"time_block\":\"02:30:00\",\"price_ambulatory\":1100000,\"price_individual_room\":1500000,\"price_shared_room\":1300000,\"price_anesthetist\":375000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":4,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":38,\"code\":\"4003\",\"iso\":\"ISO-4003\",\"name\":\"Reducci\\u00f3n mamaria (4)\",\"time_block\":\"03:00:00\",\"price_ambulatory\":null,\"price_individual_room\":1600000,\"price_shared_room\":1400000,\"price_anesthetist\":450000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":4,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":39,\"code\":\"4004\",\"iso\":\"ISO-4004\",\"name\":\"Recambio de pr\\u00f3tesis mamarias (4)\",\"time_block\":\"02:30:00\",\"price_ambulatory\":900000,\"price_individual_room\":1300000,\"price_shared_room\":1100000,\"price_anesthetist\":300000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":4,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":40,\"code\":\"4005\",\"iso\":\"ISO-4005\",\"name\":\"Retiro de pr\\u00f3tesis mamaria\",\"time_block\":\"02:00:00\",\"price_ambulatory\":800000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":250000,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":4,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":41,\"code\":\"2001\",\"iso\":\"ISO-2001\",\"name\":\"Abdominoplast\\u00eda + Liposucci\\u00f3n Menor\",\"time_block\":\"04:00:00\",\"price_ambulatory\":null,\"price_individual_room\":1850000,\"price_shared_room\":1650000,\"price_anesthetist\":450000,\"combined_surgery\":[13,30],\"is_active\":1,\"surgery_category_id\":5,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":42,\"code\":\"2002\",\"iso\":\"ISO-2002\",\"name\":\"Abdominoplast\\u00eda + Liposucci\\u00f3n Mediana\",\"time_block\":\"05:00:00\",\"price_ambulatory\":null,\"price_individual_room\":2400000,\"price_shared_room\":2200000,\"price_anesthetist\":550000,\"combined_surgery\":[13,31],\"is_active\":1,\"surgery_category_id\":5,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":43,\"code\":\"2003\",\"iso\":\"ISO-2003\",\"name\":\"Abdominoplast\\u00eda + Liposucci\\u00f3n Mayor\",\"time_block\":\"06:00:00\",\"price_ambulatory\":null,\"price_individual_room\":2475000,\"price_shared_room\":2275000,\"price_anesthetist\":650000,\"combined_surgery\":[13,32],\"is_active\":1,\"surgery_category_id\":5,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":44,\"code\":\"6001\",\"iso\":\"ISO-6001\",\"name\":\"Nevus o Lunares (4)\",\"time_block\":\"01:00:00\",\"price_ambulatory\":300000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":null,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":6,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":45,\"code\":\"6002\",\"iso\":\"ISO-6002\",\"name\":\"Segundo d\\u00eda de hospitalizaci\\u00f3n\",\"time_block\":\"00:00:00\",\"price_ambulatory\":300000,\"price_individual_room\":null,\"price_shared_room\":null,\"price_anesthetist\":null,\"combined_surgery\":[],\"is_active\":1,\"surgery_category_id\":6,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"}],\"surgery_categories\":[{\"id\":1,\"name\":\"Cr\\u00e1neo\",\"is_combined\":0,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":2,\"name\":\"Abdomen y EXT\",\"is_combined\":0,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":3,\"name\":\"Liposucci\\u00f3n\",\"is_combined\":0,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":4,\"name\":\"Mamas\",\"is_combined\":0,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":5,\"name\":\"CX Combinadas (5)\",\"is_combined\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"},{\"id\":6,\"name\":\"Otros\",\"is_combined\":0,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\"}]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "api\/v1\/surgeon-teams\/store",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/surgeon-teams\/store",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/surgeon-teams\/store"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "api\/v1\/surgeon-teams",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/surgeon-teams",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/surgeon-teams"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"status\":\"success\",\"title\":\"OK\",\"message\":null,\"data\":{\"surgeon_teams\":[{\"id\":1,\"id_number\":\"22.222.222-2\",\"id_number_type\":\"RUT\",\"first_name\":\"Team\",\"last_name\":\"Cirujano Two\",\"second_last_name\":\"\",\"address\":\"Direcci\\u00f3n 123\",\"phone_code\":\"+56\",\"phone\":987654321,\"role\":\"Cirujano\",\"is_principal\":1,\"surgeon_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\",\"full_name\":\"Team Cirujano Two\"},{\"id\":2,\"id_number\":\"33.333.333-3\",\"id_number_type\":\"RUT\",\"first_name\":\"Team\",\"last_name\":\"Arsenalero Three\",\"second_last_name\":\"\",\"address\":\"Direcci\\u00f3n 123\",\"phone_code\":\"+56\",\"phone\":987654321,\"role\":\"Arsenalero\",\"is_principal\":1,\"surgeon_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\",\"full_name\":\"Team Arsenalero Three\"},{\"id\":3,\"id_number\":\"4.4.4-4\",\"id_number_type\":\"RUT\",\"first_name\":\"Team\",\"last_name\":\"Anestesista Four\",\"second_last_name\":\"\",\"address\":\"Direcci\\u00f3n 123\",\"phone_code\":\"+56\",\"phone\":987654321,\"role\":\"Anestesista\",\"is_principal\":1,\"surgeon_id\":1,\"created_at\":\"2021-12-15T12:39:28.000000Z\",\"updated_at\":\"2021-12-15T12:39:28.000000Z\",\"full_name\":\"Team Anestesista Four\"}]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "api\/v1\/pavilion-requests\/store",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/store",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/store"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "api\/v1\/pavilion-requests\/surgeon-team-by-surgeon-id",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/surgeon-team-by-surgeon-id",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/surgeon-team-by-surgeon-id"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"status\":\"success\",\"title\":\"OK\",\"message\":null,\"data\":{\"surgeon_teams\":[]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "api\/v1\/pavilion-requests\/find-patient-by-id-number",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/find-patient-by-id-number",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/find-patient-by-id-number"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 404,
+                            "body": "{\"status\":\"error\",\"title\":\"Not Found\",\"message\":null,\"data\":{\"id_number\":null}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "api\/v1\/pavilion-requests\/pavilion-schedules-weekly",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/pavilion-schedules-weekly",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/pavilion-schedules-weekly"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 500,
+                            "body": "{\n    \"message\": \"Trying to get property 'surgeon_blocks' of non-object\",\n    \"exception\": \"ErrorException\",\n    \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PavilionRequest\\\\PavilionReservationController.php\",\n    \"line\": 46,\n    \"trace\": [\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PavilionRequest\\\\PavilionReservationController.php\",\n            \"line\": 46,\n            \"function\": \"handleError\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\ControllerDispatcher.php\",\n            \"line\": 48,\n            \"function\": \"pavilionSchedulesWeekly\",\n            \"class\": \"App\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PavilionRequest\\\\PavilionReservationController\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\n            \"line\": 262,\n            \"function\": \"dispatch\",\n            \"class\": \"Illuminate\\\\Routing\\\\ControllerDispatcher\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\n            \"line\": 205,\n            \"function\": \"runController\",\n            \"class\": \"Illuminate\\\\Routing\\\\Route\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n            \"line\": 695,\n            \"function\": \"run\",\n            \"class\": \"Illuminate\\\\Routing\\\\Route\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 128,\n            \"function\": \"Illuminate\\\\Routing\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Routing\\\\Router\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 103,\n            \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n            \"line\": 697,\n            \"function\": \"then\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n            \"line\": 672,\n            \"function\": \"runRouteWithinStack\",\n            \"class\": \"Illuminate\\\\Routing\\\\Router\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n            \"line\": 636,\n            \"function\": \"runRoute\",\n            \"class\": \"Illuminate\\\\Routing\\\\Router\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n            \"line\": 625,\n            \"function\": \"dispatchToRoute\",\n            \"class\": \"Illuminate\\\\Routing\\\\Router\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n            \"line\": 167,\n            \"function\": \"dispatch\",\n            \"class\": \"Illuminate\\\\Routing\\\\Router\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 128,\n            \"function\": \"Illuminate\\\\Foundation\\\\Http\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\n            \"line\": 21,\n            \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull.php\",\n            \"line\": 31,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 167,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\n            \"line\": 21,\n            \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings.php\",\n            \"line\": 40,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 167,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ValidatePostSize.php\",\n            \"line\": 27,\n            \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 167,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ValidatePostSize\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance.php\",\n            \"line\": 86,\n            \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 167,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\fruitcake\\\\laravel-cors\\\\src\\\\HandleCors.php\",\n            \"line\": 52,\n            \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 167,\n            \"function\": \"handle\",\n            \"class\": \"Fruitcake\\\\Cors\\\\HandleCors\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\TrustProxies.php\",\n            \"line\": 39,\n            \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 167,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\TrustProxies\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n            \"line\": 103,\n            \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n            \"line\": 142,\n            \"function\": \"then\",\n            \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n            \"line\": 111,\n            \"function\": \"sendRequestThroughRouter\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls.php\",\n            \"line\": 299,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls.php\",\n            \"line\": 287,\n            \"function\": \"callLaravelOrLumenRoute\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls.php\",\n            \"line\": 89,\n            \"function\": \"makeApiCall\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls.php\",\n            \"line\": 45,\n            \"function\": \"makeResponseCall\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls.php\",\n            \"line\": 35,\n            \"function\": \"makeResponseCallIfConditionsPass\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Extracting\\\\Extractor.php\",\n            \"line\": 222,\n            \"function\": \"__invoke\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Extracting\\\\Strategies\\\\Responses\\\\ResponseCalls\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Extracting\\\\Extractor.php\",\n            \"line\": 179,\n            \"function\": \"iterateThroughStrategies\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Extracting\\\\Extractor\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Extracting\\\\Extractor.php\",\n            \"line\": 116,\n            \"function\": \"fetchResponses\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Extracting\\\\Extractor\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\GroupedEndpoints\\\\GroupedEndpointsFromApp.php\",\n            \"line\": 117,\n            \"function\": \"processRoute\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Extracting\\\\Extractor\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\GroupedEndpoints\\\\GroupedEndpointsFromApp.php\",\n            \"line\": 75,\n            \"function\": \"extractEndpointsInfoFromLaravelApp\",\n            \"class\": \"Knuckles\\\\Scribe\\\\GroupedEndpoints\\\\GroupedEndpointsFromApp\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\GroupedEndpoints\\\\GroupedEndpointsFromApp.php\",\n            \"line\": 51,\n            \"function\": \"extractEndpointsInfoAndWriteToDisk\",\n            \"class\": \"Knuckles\\\\Scribe\\\\GroupedEndpoints\\\\GroupedEndpointsFromApp\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\knuckleswtf\\\\scribe\\\\src\\\\Commands\\\\GenerateDocumentation.php\",\n            \"line\": 48,\n            \"function\": \"get\",\n            \"class\": \"Knuckles\\\\Scribe\\\\GroupedEndpoints\\\\GroupedEndpointsFromApp\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Container\\\\BoundMethod.php\",\n            \"line\": 36,\n            \"function\": \"handle\",\n            \"class\": \"Knuckles\\\\Scribe\\\\Commands\\\\GenerateDocumentation\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Container\\\\Util.php\",\n            \"line\": 40,\n            \"function\": \"Illuminate\\\\Container\\\\{closure}\",\n            \"class\": \"Illuminate\\\\Container\\\\BoundMethod\",\n            \"type\": \"::\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Container\\\\BoundMethod.php\",\n            \"line\": 93,\n            \"function\": \"unwrapIfClosure\",\n            \"class\": \"Illuminate\\\\Container\\\\Util\",\n            \"type\": \"::\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Container\\\\BoundMethod.php\",\n            \"line\": 37,\n            \"function\": \"callBoundMethod\",\n            \"class\": \"Illuminate\\\\Container\\\\BoundMethod\",\n            \"type\": \"::\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Container\\\\Container.php\",\n            \"line\": 653,\n            \"function\": \"call\",\n            \"class\": \"Illuminate\\\\Container\\\\BoundMethod\",\n            \"type\": \"::\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Console\\\\Command.php\",\n            \"line\": 136,\n            \"function\": \"call\",\n            \"class\": \"Illuminate\\\\Container\\\\Container\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\symfony\\\\console\\\\Command\\\\Command.php\",\n            \"line\": 298,\n            \"function\": \"execute\",\n            \"class\": \"Illuminate\\\\Console\\\\Command\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Console\\\\Command.php\",\n            \"line\": 121,\n            \"function\": \"run\",\n            \"class\": \"Symfony\\\\Component\\\\Console\\\\Command\\\\Command\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\symfony\\\\console\\\\Application.php\",\n            \"line\": 1005,\n            \"function\": \"run\",\n            \"class\": \"Illuminate\\\\Console\\\\Command\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\symfony\\\\console\\\\Application.php\",\n            \"line\": 299,\n            \"function\": \"doRunCommand\",\n            \"class\": \"Symfony\\\\Component\\\\Console\\\\Application\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\symfony\\\\console\\\\Application.php\",\n            \"line\": 171,\n            \"function\": \"doRun\",\n            \"class\": \"Symfony\\\\Component\\\\Console\\\\Application\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Console\\\\Application.php\",\n            \"line\": 94,\n            \"function\": \"run\",\n            \"class\": \"Symfony\\\\Component\\\\Console\\\\Application\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Console\\\\Kernel.php\",\n            \"line\": 129,\n            \"function\": \"run\",\n            \"class\": \"Illuminate\\\\Console\\\\Application\",\n            \"type\": \"->\"\n        },\n        {\n            \"file\": \"D:\\\\Users\\\\Willywes\\\\Documents\\\\GitHub\\\\HuinganalReservaPabellon\\\\artisan\",\n            \"line\": 37,\n            \"function\": \"handle\",\n            \"class\": \"Illuminate\\\\Foundation\\\\Console\\\\Kernel\",\n            \"type\": \"->\"\n        }\n    ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "api\/v1\/patients\/update",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/patients\/update",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/patients\/update"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "api\/v1\/auth\/login\/surgeon",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/auth\/login\/surgeon",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/auth\/login\/surgeon"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "api\/v1\/patients\/store",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/patients\/store",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/patients\/store"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "api\/v1\/patients",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/patients",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/patients"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"status\":\"success\",\"title\":\"OK\",\"message\":null,\"data\":{\"patients\":[]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "api\/v1\/auth\/login\/secretary",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/auth\/login\/secretary",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/auth\/login\/secretary"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "api\/v1\/surgeon-teams\/update",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/surgeon-teams\/update",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/surgeon-teams\/update"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Pavilion Requests",
+            "description": "",
+            "item": [
+                {
+                    "name": "Discount Anesthesia",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/verification\/discount-anesthesia",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/verification\/discount-anesthesia"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"surgeries_ids\":[3]}"
+                        },
+                        "description": "Returns total of anesthesia discount from surgeries ids, If everything is okay, you'll get a 200 OK response."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Discount Room",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/verification\/discount-room",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/verification\/discount-room"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"surgeries_ids\":[20],\"room_type\":\"doloremque\"}"
+                        },
+                        "description": "Returns total of room discount from surgeries ids and room type, If everything is okay, you'll get a 200 OK response."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Discount Ambulatory",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/verification\/discount-ambulatory",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/verification\/discount-ambulatory"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"surgeries_ids\":[4]}"
+                        },
+                        "description": "Returns total of ambulatory discount from surgeries ids, If everything is okay, you'll get a 200 OK response."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Totals",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/verification\/totals",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/verification\/totals"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"surgeries_ids\":[7],\"require_anesthesia\":false,\"is_ambulatory\":true,\"room_type\":\"velit\"}"
+                        },
+                        "description": "Returns total of all operations from surgeries, If everything is okay, you'll get a 200 OK response."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Calculate Time Boxes",
+                    "request": {
+                        "url": {
+                            "protocol": "http",
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/pavilion-requests\/verification\/calculate-time-box",
+                            "query": [],
+                            "raw": "http:\/\/{{baseUrl}}\/api\/v1\/pavilion-requests\/verification\/calculate-time-box"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"surgeries_ids\":[11]}"
+                        },
+                        "description": "Returns total of the time boxes, If everything is okay, you'll get a 200 OK response."
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer"
+    }
+}

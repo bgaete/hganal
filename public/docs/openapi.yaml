@@ -1,0 +1,2782 @@
+openapi: 3.0.3
+info:
+  title: 'Huinganal API DOCS'
+  description: 'Huinganal API DOCS'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost'
+paths:
+  /api/v1/admin/pavilion-reservations:
+    get:
+      summary: 'Pavilion Reservations'
+      description: 'Returns a list of all pavilion request, If everything is okay, you''ll get a 200 OK response.'
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  title: OK
+                  message: null
+                  data:
+                    pavilion_reservations: []
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  title:
+                    type: string
+                    example: OK
+                  message:
+                    type: string
+                    example: null
+                  data:
+                    type: object
+                    example:
+                      pavilion_reservations: []
+      tags:
+        - 'Admin - Pavilion Reservations'
+  /api/v1/admin/pavilion-reservations/reject:
+    post:
+      summary: 'Reject Pavilion Request'
+      description: 'Allow reject a pavilion request, If everything is okay, you''ll get a 200 OK response.'
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - 'Admin - Pavilion Reservations'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pavilion_reservation_id:
+                  type: The
+                  description: 'id of the pavilion request.'
+                  example: eveniet
+                reservation_status_message:
+                  type: optional
+                  description: 'The message of the reject pavilion request.'
+                  example: consequatur
+  /api/v1/admin/pavilion-reservations/accept:
+    post:
+      summary: 'Accept Pavilion Request'
+      description: 'Allow accept a pavilion request, If everything is okay, you''ll get a 200 OK response.'
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - 'Admin - Pavilion Reservations'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pavilion_reservation_id:
+                  type: The
+                  description: 'id of the pavilion request.'
+                  example: eum
+  /api/v1/auth/login/admin:
+    post:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/pavilion-reservations/resources:
+    get:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  title: OK
+                  message: null
+                  data:
+                    pavilions:
+                      -
+                        id: 1
+                        code: PAB-01
+                        name: 'Pabellón 1'
+                        description: 'Example 1'
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 2
+                        code: PAB-02
+                        name: 'Pabellón 2'
+                        description: 'Example 2'
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 3
+                        code: PAB-03
+                        name: 'Pabellón 3'
+                        description: 'Example 3'
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 4
+                        code: PAB-04
+                        name: 'Pabellón 4'
+                        description: 'Example 4'
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                    procedures:
+                      -
+                        id: 1
+                        code: '1001'
+                        time_block: '01:30:00'
+                        name: 'Blefaroplastía inferior bilateral con anestesia general'
+                        price_base: 700000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 2
+                        code: '1002'
+                        time_block: '01:30:00'
+                        name: 'Blefaroplastía superior bilateral con anestesia general'
+                        price_base: 700000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 3
+                        code: '10031'
+                        time_block: '02:30:00'
+                        name: 'Blefaroplastía 4 parpados bilateral con anestesia general'
+                        price_base: 950000
+                        price_anesthetist: 350000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 4
+                        code: '1004'
+                        time_block: '04:30:00'
+                        name: 'Lifting completo'
+                        price_base: null
+                        price_anesthetist: 600000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 5
+                        code: '1005'
+                        time_block: '03:00:00'
+                        name: Minilifting
+                        price_base: null
+                        price_anesthetist: 450000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 6
+                        code: '1006'
+                        time_block: '03:30:00'
+                        name: 'Lifting Cuello'
+                        price_base: 950000
+                        price_anesthetist: 450000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 7
+                        code: '1007'
+                        time_block: '02:00:00'
+                        name: 'Implante mentón'
+                        price_base: 650000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 8
+                        code: '1008'
+                        time_block: '01:30:00'
+                        name: Rinoplastía
+                        price_base: 950000
+                        price_anesthetist: 375000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 9
+                        code: '1009'
+                        time_block: '02:00:00'
+                        name: Rinoseptoplastía
+                        price_base: 1100000
+                        price_anesthetist: 375000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 10
+                        code: '1010'
+                        time_block: '02:30:00'
+                        name: Otoplastía
+                        price_base: 600000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 11
+                        code: '1011'
+                        time_block: '01:30:00'
+                        name: 'Bolas Bichat'
+                        price_base: 600000
+                        price_anesthetist: 250000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 12
+                        code: '1012'
+                        time_block: '01:00:00'
+                        name: 'Lipoinyección Facial'
+                        price_base: 600000
+                        price_anesthetist: 250000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 13
+                        code: '2001'
+                        time_block: '02:30:00'
+                        name: Abdominoplastía
+                        price_base: null
+                        price_anesthetist: 400000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 14
+                        code: '2002'
+                        time_block: '03:00:00'
+                        name: 'Abdominoplastía Flor de Lis'
+                        price_base: null
+                        price_anesthetist: 450000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 15
+                        code: '2003'
+                        time_block: '04:00:00'
+                        name: 'Abdominoplastía Circunferencial'
+                        price_base: null
+                        price_anesthetist: 550000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 16
+                        code: '2004'
+                        time_block: '02:30:00'
+                        name: Miniabdominoplastía
+                        price_base: 1150000
+                        price_anesthetist: 400000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 17
+                        code: '2005'
+                        time_block: '02:30:00'
+                        name: 'Resección cicatriz abdominal'
+                        price_base: 800000
+                        price_anesthetist: 250000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 18
+                        code: '2006'
+                        time_block: '02:00:00'
+                        name: 'Corrección cicatriz'
+                        price_base: 650000
+                        price_anesthetist: 250000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 19
+                        code: '2007'
+                        time_block: '03:00:00'
+                        name: 'Ginecomastía (4)'
+                        price_base: 1100000
+                        price_anesthetist: 375000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 20
+                        code: '2008'
+                        time_block: '04:00:00'
+                        name: 'Implante Glúteo'
+                        price_base: 1000000
+                        price_anesthetist: 375000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 21
+                        code: '2009'
+                        time_block: '02:30:00'
+                        name: 'Retiro Implante Glúteo'
+                        price_base: 750000
+                        price_anesthetist: 250000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 22
+                        code: '2010'
+                        time_block: '02:30:00'
+                        name: 'Lipectomía y/o Lifting de Muslos'
+                        price_base: 1100000
+                        price_anesthetist: 375000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 23
+                        code: '2011'
+                        time_block: '02:30:00'
+                        name: 'Lipectomía y/o Lifting de Brazos (Braqueoplastía)'
+                        price_base: 950000
+                        price_anesthetist: 375000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 24
+                        code: '2012'
+                        time_block: '03:30:00'
+                        name: 'Implante Pantorrilla'
+                        price_base: 900000
+                        price_anesthetist: 375000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 25
+                        code: '2013'
+                        time_block: '02:30:00'
+                        name: 'Retiro Implante Pantorrilla'
+                        price_base: 750000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 26
+                        code: '2014'
+                        time_block: '01:30:00'
+                        name: 'Hernia Umbilical en Abdominoplastía'
+                        price_base: 390000
+                        price_anesthetist: 150000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 27
+                        code: '2015'
+                        time_block: '01:30:00'
+                        name: 'Hernia Umbilical'
+                        price_base: 950000
+                        price_anesthetist: 375000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 28
+                        code: '2016'
+                        time_block: '01:30:00'
+                        name: 'Hernia Inguinal'
+                        price_base: 950000
+                        price_anesthetist: 375000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 29
+                        code: '2017'
+                        time_block: '02:00:00'
+                        name: 'Lipoinyección Grasa Glútea en Lipoaspiración'
+                        price_base: 200000
+                        price_anesthetist: 0
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 2
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 30
+                        code: '3001'
+                        time_block: '01:30:00'
+                        name: 'Liposucción Menor'
+                        price_base: 800000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 3
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 31
+                        code: '3002'
+                        time_block: '02:30:00'
+                        name: 'Liposucción Mediana'
+                        price_base: 1000000
+                        price_anesthetist: 375000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 3
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 32
+                        code: '3003'
+                        time_block: '03:30:00'
+                        name: 'Liposucción Mayor'
+                        price_base: 1200000
+                        price_anesthetist: 425000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 3
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 33
+                        code: '3004'
+                        time_block: '01:00:00'
+                        name: 'Liposucción de Papada o axila o rodillas (cirugía única)'
+                        price_base: 700000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 3
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 34
+                        code: '3005'
+                        time_block: '02:00:00'
+                        name: 'Liposucción de Muslos (cirugía única)'
+                        price_base: 800000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 3
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 35
+                        code: '3006'
+                        time_block: '01:30:00'
+                        name: 'Liposucción de Brazos (cirugía única)'
+                        price_base: 750000
+                        price_anesthetist: 300000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 3
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 36
+                        code: '4001'
+                        time_block: '02:00:00'
+                        name: 'Implante de prótesis mamarias'
+                        price_base: 900000
+                        price_anesthetist: 300000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 4
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 37
+                        code: '4002'
+                        time_block: '02:30:00'
+                        name: 'Pexia mamaria (2) (4)'
+                        price_base: 1100000
+                        price_anesthetist: 375000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 4
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 38
+                        code: '4003'
+                        time_block: '03:00:00'
+                        name: 'Reducción mamaria (4)'
+                        price_base: null
+                        price_anesthetist: 450000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 4
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 39
+                        code: '4004'
+                        time_block: '02:30:00'
+                        name: 'Recambio de prótesis mamarias (4)'
+                        price_base: 900000
+                        price_anesthetist: 300000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 4
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 40
+                        code: '4005'
+                        time_block: '02:00:00'
+                        name: 'Retiro de prótesis mamaria'
+                        price_base: 800000
+                        price_anesthetist: 250000
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 4
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 41
+                        code: '50012'
+                        time_block: '04:00:00'
+                        name: 'Abdominoplastía + Liposucción Menor'
+                        price_base: null
+                        price_anesthetist: 450000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 5
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 42
+                        code: '50022'
+                        time_block: '05:00:00'
+                        name: 'Abdominoplastía + Liposucción Mediana'
+                        price_base: null
+                        price_anesthetist: 550000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 5
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 43
+                        code: '50032'
+                        time_block: '06:00:00'
+                        name: 'Abdominoplastía + Liposucción Mayor'
+                        price_base: null
+                        price_anesthetist: 650000
+                        is_hospitalized: 1
+                        is_active: 1
+                        procedure_category_id: 5
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 44
+                        code: '6001'
+                        time_block: '01:00:00'
+                        name: 'Nevus o Lunares (4)'
+                        price_base: 300000
+                        price_anesthetist: 0
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 6
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 45
+                        code: '6002'
+                        time_block: '00:00:00'
+                        name: 'Segundo día de hospitalización'
+                        price_base: 300000
+                        price_anesthetist: 0
+                        is_hospitalized: 0
+                        is_active: 1
+                        procedure_category_id: 6
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                    procedure_categories:
+                      -
+                        id: 1
+                        name: Cráneo
+                        code: ISO-01
+                        is_active: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 2
+                        name: 'Abdomen y EXT'
+                        code: ISO-02
+                        is_active: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 3
+                        name: Liposucción
+                        code: ISO-03
+                        is_active: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 4
+                        name: Mamas
+                        code: ISO-04
+                        is_active: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 5
+                        name: 'CX Combinadas (5)'
+                        code: ISO-05
+                        is_active: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                      -
+                        id: 6
+                        name: Otros
+                        code: ISO-06
+                        is_active: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  title:
+                    type: string
+                    example: OK
+                  message:
+                    type: string
+                    example: null
+                  data:
+                    type: object
+                    example:
+                      pavilions:
+                        -
+                          id: 1
+                          code: PAB-01
+                          name: 'Pabellón 1'
+                          description: 'Example 1'
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 2
+                          code: PAB-02
+                          name: 'Pabellón 2'
+                          description: 'Example 2'
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 3
+                          code: PAB-03
+                          name: 'Pabellón 3'
+                          description: 'Example 3'
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 4
+                          code: PAB-04
+                          name: 'Pabellón 4'
+                          description: 'Example 4'
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                      procedures:
+                        -
+                          id: 1
+                          code: '1001'
+                          time_block: '01:30:00'
+                          name: 'Blefaroplastía inferior bilateral con anestesia general'
+                          price_base: 700000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 2
+                          code: '1002'
+                          time_block: '01:30:00'
+                          name: 'Blefaroplastía superior bilateral con anestesia general'
+                          price_base: 700000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 3
+                          code: '10031'
+                          time_block: '02:30:00'
+                          name: 'Blefaroplastía 4 parpados bilateral con anestesia general'
+                          price_base: 950000
+                          price_anesthetist: 350000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 4
+                          code: '1004'
+                          time_block: '04:30:00'
+                          name: 'Lifting completo'
+                          price_base: null
+                          price_anesthetist: 600000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 5
+                          code: '1005'
+                          time_block: '03:00:00'
+                          name: Minilifting
+                          price_base: null
+                          price_anesthetist: 450000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 6
+                          code: '1006'
+                          time_block: '03:30:00'
+                          name: 'Lifting Cuello'
+                          price_base: 950000
+                          price_anesthetist: 450000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 7
+                          code: '1007'
+                          time_block: '02:00:00'
+                          name: 'Implante mentón'
+                          price_base: 650000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 8
+                          code: '1008'
+                          time_block: '01:30:00'
+                          name: Rinoplastía
+                          price_base: 950000
+                          price_anesthetist: 375000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 9
+                          code: '1009'
+                          time_block: '02:00:00'
+                          name: Rinoseptoplastía
+                          price_base: 1100000
+                          price_anesthetist: 375000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 10
+                          code: '1010'
+                          time_block: '02:30:00'
+                          name: Otoplastía
+                          price_base: 600000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 11
+                          code: '1011'
+                          time_block: '01:30:00'
+                          name: 'Bolas Bichat'
+                          price_base: 600000
+                          price_anesthetist: 250000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 12
+                          code: '1012'
+                          time_block: '01:00:00'
+                          name: 'Lipoinyección Facial'
+                          price_base: 600000
+                          price_anesthetist: 250000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 13
+                          code: '2001'
+                          time_block: '02:30:00'
+                          name: Abdominoplastía
+                          price_base: null
+                          price_anesthetist: 400000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 14
+                          code: '2002'
+                          time_block: '03:00:00'
+                          name: 'Abdominoplastía Flor de Lis'
+                          price_base: null
+                          price_anesthetist: 450000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 15
+                          code: '2003'
+                          time_block: '04:00:00'
+                          name: 'Abdominoplastía Circunferencial'
+                          price_base: null
+                          price_anesthetist: 550000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 16
+                          code: '2004'
+                          time_block: '02:30:00'
+                          name: Miniabdominoplastía
+                          price_base: 1150000
+                          price_anesthetist: 400000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 17
+                          code: '2005'
+                          time_block: '02:30:00'
+                          name: 'Resección cicatriz abdominal'
+                          price_base: 800000
+                          price_anesthetist: 250000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 18
+                          code: '2006'
+                          time_block: '02:00:00'
+                          name: 'Corrección cicatriz'
+                          price_base: 650000
+                          price_anesthetist: 250000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 19
+                          code: '2007'
+                          time_block: '03:00:00'
+                          name: 'Ginecomastía (4)'
+                          price_base: 1100000
+                          price_anesthetist: 375000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 20
+                          code: '2008'
+                          time_block: '04:00:00'
+                          name: 'Implante Glúteo'
+                          price_base: 1000000
+                          price_anesthetist: 375000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 21
+                          code: '2009'
+                          time_block: '02:30:00'
+                          name: 'Retiro Implante Glúteo'
+                          price_base: 750000
+                          price_anesthetist: 250000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 22
+                          code: '2010'
+                          time_block: '02:30:00'
+                          name: 'Lipectomía y/o Lifting de Muslos'
+                          price_base: 1100000
+                          price_anesthetist: 375000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 23
+                          code: '2011'
+                          time_block: '02:30:00'
+                          name: 'Lipectomía y/o Lifting de Brazos (Braqueoplastía)'
+                          price_base: 950000
+                          price_anesthetist: 375000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 24
+                          code: '2012'
+                          time_block: '03:30:00'
+                          name: 'Implante Pantorrilla'
+                          price_base: 900000
+                          price_anesthetist: 375000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 25
+                          code: '2013'
+                          time_block: '02:30:00'
+                          name: 'Retiro Implante Pantorrilla'
+                          price_base: 750000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 26
+                          code: '2014'
+                          time_block: '01:30:00'
+                          name: 'Hernia Umbilical en Abdominoplastía'
+                          price_base: 390000
+                          price_anesthetist: 150000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 27
+                          code: '2015'
+                          time_block: '01:30:00'
+                          name: 'Hernia Umbilical'
+                          price_base: 950000
+                          price_anesthetist: 375000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 28
+                          code: '2016'
+                          time_block: '01:30:00'
+                          name: 'Hernia Inguinal'
+                          price_base: 950000
+                          price_anesthetist: 375000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 29
+                          code: '2017'
+                          time_block: '02:00:00'
+                          name: 'Lipoinyección Grasa Glútea en Lipoaspiración'
+                          price_base: 200000
+                          price_anesthetist: 0
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 2
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 30
+                          code: '3001'
+                          time_block: '01:30:00'
+                          name: 'Liposucción Menor'
+                          price_base: 800000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 3
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 31
+                          code: '3002'
+                          time_block: '02:30:00'
+                          name: 'Liposucción Mediana'
+                          price_base: 1000000
+                          price_anesthetist: 375000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 3
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 32
+                          code: '3003'
+                          time_block: '03:30:00'
+                          name: 'Liposucción Mayor'
+                          price_base: 1200000
+                          price_anesthetist: 425000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 3
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 33
+                          code: '3004'
+                          time_block: '01:00:00'
+                          name: 'Liposucción de Papada o axila o rodillas (cirugía única)'
+                          price_base: 700000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 3
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 34
+                          code: '3005'
+                          time_block: '02:00:00'
+                          name: 'Liposucción de Muslos (cirugía única)'
+                          price_base: 800000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 3
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 35
+                          code: '3006'
+                          time_block: '01:30:00'
+                          name: 'Liposucción de Brazos (cirugía única)'
+                          price_base: 750000
+                          price_anesthetist: 300000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 3
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 36
+                          code: '4001'
+                          time_block: '02:00:00'
+                          name: 'Implante de prótesis mamarias'
+                          price_base: 900000
+                          price_anesthetist: 300000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 4
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 37
+                          code: '4002'
+                          time_block: '02:30:00'
+                          name: 'Pexia mamaria (2) (4)'
+                          price_base: 1100000
+                          price_anesthetist: 375000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 4
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 38
+                          code: '4003'
+                          time_block: '03:00:00'
+                          name: 'Reducción mamaria (4)'
+                          price_base: null
+                          price_anesthetist: 450000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 4
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 39
+                          code: '4004'
+                          time_block: '02:30:00'
+                          name: 'Recambio de prótesis mamarias (4)'
+                          price_base: 900000
+                          price_anesthetist: 300000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 4
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 40
+                          code: '4005'
+                          time_block: '02:00:00'
+                          name: 'Retiro de prótesis mamaria'
+                          price_base: 800000
+                          price_anesthetist: 250000
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 4
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 41
+                          code: '50012'
+                          time_block: '04:00:00'
+                          name: 'Abdominoplastía + Liposucción Menor'
+                          price_base: null
+                          price_anesthetist: 450000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 5
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 42
+                          code: '50022'
+                          time_block: '05:00:00'
+                          name: 'Abdominoplastía + Liposucción Mediana'
+                          price_base: null
+                          price_anesthetist: 550000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 5
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 43
+                          code: '50032'
+                          time_block: '06:00:00'
+                          name: 'Abdominoplastía + Liposucción Mayor'
+                          price_base: null
+                          price_anesthetist: 650000
+                          is_hospitalized: 1
+                          is_active: 1
+                          procedure_category_id: 5
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 44
+                          code: '6001'
+                          time_block: '01:00:00'
+                          name: 'Nevus o Lunares (4)'
+                          price_base: 300000
+                          price_anesthetist: 0
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 6
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 45
+                          code: '6002'
+                          time_block: '00:00:00'
+                          name: 'Segundo día de hospitalización'
+                          price_base: 300000
+                          price_anesthetist: 0
+                          is_hospitalized: 0
+                          is_active: 1
+                          procedure_category_id: 6
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                      procedure_categories:
+                        -
+                          id: 1
+                          name: Cráneo
+                          code: ISO-01
+                          is_active: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 2
+                          name: 'Abdomen y EXT'
+                          code: ISO-02
+                          is_active: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 3
+                          name: Liposucción
+                          code: ISO-03
+                          is_active: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 4
+                          name: Mamas
+                          code: ISO-04
+                          is_active: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 5
+                          name: 'CX Combinadas (5)'
+                          code: ISO-05
+                          is_active: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                        -
+                          id: 6
+                          name: Otros
+                          code: ISO-06
+                          is_active: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+      tags:
+        - Endpoints
+  /api/v1/surgeon-teams/store:
+    post:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/surgeon-teams:
+    get:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  title: OK
+                  message: null
+                  data:
+                    surgeon_teams:
+                      -
+                        id: 1
+                        id_number: 22.222.222-2
+                        id_number_type: RUT
+                        first_name: Team
+                        last_name: 'Cirujano Two'
+                        second_last_name: ''
+                        address: 'Dirección 123'
+                        phone_code: '+56'
+                        phone: 987654321
+                        role: Cirujano
+                        is_principal: 1
+                        surgeon_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                        full_name: 'Team Cirujano Two'
+                      -
+                        id: 2
+                        id_number: 33.333.333-3
+                        id_number_type: RUT
+                        first_name: Team
+                        last_name: 'Arsenalero Three'
+                        second_last_name: ''
+                        address: 'Dirección 123'
+                        phone_code: '+56'
+                        phone: 987654321
+                        role: Arsenalero
+                        is_principal: 1
+                        surgeon_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                        full_name: 'Team Arsenalero Three'
+                      -
+                        id: 3
+                        id_number: 4.4.4-4
+                        id_number_type: RUT
+                        first_name: Team
+                        last_name: 'Anestesista Four'
+                        second_last_name: ''
+                        address: 'Dirección 123'
+                        phone_code: '+56'
+                        phone: 987654321
+                        role: Anestesista
+                        is_principal: 1
+                        surgeon_id: 1
+                        created_at: '2022-01-07T13:55:56.000000Z'
+                        updated_at: '2022-01-07T13:55:56.000000Z'
+                        full_name: 'Team Anestesista Four'
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  title:
+                    type: string
+                    example: OK
+                  message:
+                    type: string
+                    example: null
+                  data:
+                    type: object
+                    example:
+                      surgeon_teams:
+                        -
+                          id: 1
+                          id_number: 22.222.222-2
+                          id_number_type: RUT
+                          first_name: Team
+                          last_name: 'Cirujano Two'
+                          second_last_name: ''
+                          address: 'Dirección 123'
+                          phone_code: '+56'
+                          phone: 987654321
+                          role: Cirujano
+                          is_principal: 1
+                          surgeon_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                          full_name: 'Team Cirujano Two'
+                        -
+                          id: 2
+                          id_number: 33.333.333-3
+                          id_number_type: RUT
+                          first_name: Team
+                          last_name: 'Arsenalero Three'
+                          second_last_name: ''
+                          address: 'Dirección 123'
+                          phone_code: '+56'
+                          phone: 987654321
+                          role: Arsenalero
+                          is_principal: 1
+                          surgeon_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                          full_name: 'Team Arsenalero Three'
+                        -
+                          id: 3
+                          id_number: 4.4.4-4
+                          id_number_type: RUT
+                          first_name: Team
+                          last_name: 'Anestesista Four'
+                          second_last_name: ''
+                          address: 'Dirección 123'
+                          phone_code: '+56'
+                          phone: 987654321
+                          role: Anestesista
+                          is_principal: 1
+                          surgeon_id: 1
+                          created_at: '2022-01-07T13:55:56.000000Z'
+                          updated_at: '2022-01-07T13:55:56.000000Z'
+                          full_name: 'Team Anestesista Four'
+      tags:
+        - Endpoints
+  /api/v1/pavilion-reservations/store:
+    post:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/pavilion-reservations/surgeon-team-by-surgeon-id:
+    get:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  title: OK
+                  message: null
+                  data:
+                    surgeon_teams: []
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  title:
+                    type: string
+                    example: OK
+                  message:
+                    type: string
+                    example: null
+                  data:
+                    type: object
+                    example:
+                      surgeon_teams: []
+      tags:
+        - Endpoints
+  /api/v1/pavilion-reservations/find-patient-by-id-number:
+    get:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: error
+                  title: 'Not Found'
+                  message: null
+                  data:
+                    id_number: null
+                properties:
+                  status:
+                    type: string
+                    example: error
+                  title:
+                    type: string
+                    example: 'Not Found'
+                  message:
+                    type: string
+                    example: null
+                  data:
+                    type: object
+                    example:
+                      id_number: null
+      tags:
+        - Endpoints
+  /api/v1/pavilion-reservations/pavilion-schedules-weekly:
+    get:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Argument 1 passed to Core\PavilionReservation\Infrastructure\Controllers\PavilionReservationController::pavilionSchedulesWeekly() must be of the type int, null given, called in C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\app\Http\Controllers\Api\V1\PavilionReservation\PavilionReservationController.php on line 37'
+                  exception: TypeError
+                  file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\core\PavilionReservation\Infrastructure\Controllers\PavilionReservationController.php'
+                  line: 38
+                  trace:
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\app\Http\Controllers\Api\V1\PavilionReservation\PavilionReservationController.php'
+                      line: 37
+                      function: pavilionSchedulesWeekly
+                      class: Core\PavilionReservation\Infrastructure\Controllers\PavilionReservationController
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Controller.php'
+                      line: 54
+                      function: pavilionSchedulesWeekly
+                      class: App\Http\Controllers\Api\V1\PavilionReservation\PavilionReservationController
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php'
+                      line: 45
+                      function: callAction
+                      class: Illuminate\Routing\Controller
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Route.php'
+                      line: 262
+                      function: dispatch
+                      class: Illuminate\Routing\ControllerDispatcher
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Route.php'
+                      line: 205
+                      function: runController
+                      class: Illuminate\Routing\Route
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                      line: 695
+                      function: run
+                      class: Illuminate\Routing\Route
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 128
+                      function: 'Illuminate\Routing\{closure}'
+                      class: Illuminate\Routing\Router
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 103
+                      function: 'Illuminate\Pipeline\{closure}'
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                      line: 697
+                      function: then
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                      line: 672
+                      function: runRouteWithinStack
+                      class: Illuminate\Routing\Router
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                      line: 636
+                      function: runRoute
+                      class: Illuminate\Routing\Router
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                      line: 625
+                      function: dispatchToRoute
+                      class: Illuminate\Routing\Router
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php'
+                      line: 167
+                      function: dispatch
+                      class: Illuminate\Routing\Router
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 128
+                      function: 'Illuminate\Foundation\Http\{closure}'
+                      class: Illuminate\Foundation\Http\Kernel
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php'
+                      line: 21
+                      function: 'Illuminate\Pipeline\{closure}'
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php'
+                      line: 31
+                      function: handle
+                      class: Illuminate\Foundation\Http\Middleware\TransformsRequest
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 167
+                      function: handle
+                      class: Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php'
+                      line: 21
+                      function: 'Illuminate\Pipeline\{closure}'
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php'
+                      line: 40
+                      function: handle
+                      class: Illuminate\Foundation\Http\Middleware\TransformsRequest
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 167
+                      function: handle
+                      class: Illuminate\Foundation\Http\Middleware\TrimStrings
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ValidatePostSize.php'
+                      line: 27
+                      function: 'Illuminate\Pipeline\{closure}'
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 167
+                      function: handle
+                      class: Illuminate\Foundation\Http\Middleware\ValidatePostSize
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php'
+                      line: 86
+                      function: 'Illuminate\Pipeline\{closure}'
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 167
+                      function: handle
+                      class: Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\fruitcake\laravel-cors\src\HandleCors.php'
+                      line: 52
+                      function: 'Illuminate\Pipeline\{closure}'
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 167
+                      function: handle
+                      class: Fruitcake\Cors\HandleCors
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php'
+                      line: 39
+                      function: 'Illuminate\Pipeline\{closure}'
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 167
+                      function: handle
+                      class: Illuminate\Http\Middleware\TrustProxies
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                      line: 103
+                      function: 'Illuminate\Pipeline\{closure}'
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php'
+                      line: 142
+                      function: then
+                      class: Illuminate\Pipeline\Pipeline
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php'
+                      line: 111
+                      function: sendRequestThroughRouter
+                      class: Illuminate\Foundation\Http\Kernel
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                      line: 299
+                      function: handle
+                      class: Illuminate\Foundation\Http\Kernel
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                      line: 287
+                      function: callLaravelOrLumenRoute
+                      class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                      line: 89
+                      function: makeApiCall
+                      class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                      line: 45
+                      function: makeResponseCall
+                      class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                      line: 35
+                      function: makeResponseCallIfConditionsPass
+                      class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Extractor.php'
+                      line: 222
+                      function: __invoke
+                      class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Extractor.php'
+                      line: 179
+                      function: iterateThroughStrategies
+                      class: Knuckles\Scribe\Extracting\Extractor
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Extractor.php'
+                      line: 116
+                      function: fetchResponses
+                      class: Knuckles\Scribe\Extracting\Extractor
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\GroupedEndpoints\GroupedEndpointsFromApp.php'
+                      line: 117
+                      function: processRoute
+                      class: Knuckles\Scribe\Extracting\Extractor
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\GroupedEndpoints\GroupedEndpointsFromApp.php'
+                      line: 75
+                      function: extractEndpointsInfoFromLaravelApp
+                      class: Knuckles\Scribe\GroupedEndpoints\GroupedEndpointsFromApp
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\GroupedEndpoints\GroupedEndpointsFromApp.php'
+                      line: 51
+                      function: extractEndpointsInfoAndWriteToDisk
+                      class: Knuckles\Scribe\GroupedEndpoints\GroupedEndpointsFromApp
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Commands\GenerateDocumentation.php'
+                      line: 48
+                      function: get
+                      class: Knuckles\Scribe\GroupedEndpoints\GroupedEndpointsFromApp
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php'
+                      line: 36
+                      function: handle
+                      class: Knuckles\Scribe\Commands\GenerateDocumentation
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\Util.php'
+                      line: 40
+                      function: 'Illuminate\Container\{closure}'
+                      class: Illuminate\Container\BoundMethod
+                      type: '::'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php'
+                      line: 93
+                      function: unwrapIfClosure
+                      class: Illuminate\Container\Util
+                      type: '::'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php'
+                      line: 37
+                      function: callBoundMethod
+                      class: Illuminate\Container\BoundMethod
+                      type: '::'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\Container.php'
+                      line: 653
+                      function: call
+                      class: Illuminate\Container\BoundMethod
+                      type: '::'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Console\Command.php'
+                      line: 136
+                      function: call
+                      class: Illuminate\Container\Container
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\symfony\console\Command\Command.php'
+                      line: 298
+                      function: execute
+                      class: Illuminate\Console\Command
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Console\Command.php'
+                      line: 121
+                      function: run
+                      class: Symfony\Component\Console\Command\Command
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\symfony\console\Application.php'
+                      line: 1005
+                      function: run
+                      class: Illuminate\Console\Command
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\symfony\console\Application.php'
+                      line: 299
+                      function: doRunCommand
+                      class: Symfony\Component\Console\Application
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\symfony\console\Application.php'
+                      line: 171
+                      function: doRun
+                      class: Symfony\Component\Console\Application
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Console\Application.php'
+                      line: 94
+                      function: run
+                      class: Symfony\Component\Console\Application
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php'
+                      line: 129
+                      function: run
+                      class: Illuminate\Console\Application
+                      type: '->'
+                    -
+                      file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\artisan'
+                      line: 37
+                      function: handle
+                      class: Illuminate\Foundation\Console\Kernel
+                      type: '->'
+                properties:
+                  message:
+                    type: string
+                    example: 'Argument 1 passed to Core\PavilionReservation\Infrastructure\Controllers\PavilionReservationController::pavilionSchedulesWeekly() must be of the type int, null given, called in C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\app\Http\Controllers\Api\V1\PavilionReservation\PavilionReservationController.php on line 37'
+                  exception:
+                    type: string
+                    example: TypeError
+                  file:
+                    type: string
+                    example: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\core\PavilionReservation\Infrastructure\Controllers\PavilionReservationController.php'
+                  line:
+                    type: integer
+                    example: 38
+                  trace:
+                    type: array
+                    example:
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\app\Http\Controllers\Api\V1\PavilionReservation\PavilionReservationController.php'
+                        line: 37
+                        function: pavilionSchedulesWeekly
+                        class: Core\PavilionReservation\Infrastructure\Controllers\PavilionReservationController
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Controller.php'
+                        line: 54
+                        function: pavilionSchedulesWeekly
+                        class: App\Http\Controllers\Api\V1\PavilionReservation\PavilionReservationController
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php'
+                        line: 45
+                        function: callAction
+                        class: Illuminate\Routing\Controller
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Route.php'
+                        line: 262
+                        function: dispatch
+                        class: Illuminate\Routing\ControllerDispatcher
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Route.php'
+                        line: 205
+                        function: runController
+                        class: Illuminate\Routing\Route
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                        line: 695
+                        function: run
+                        class: Illuminate\Routing\Route
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 128
+                        function: 'Illuminate\Routing\{closure}'
+                        class: Illuminate\Routing\Router
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 103
+                        function: 'Illuminate\Pipeline\{closure}'
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                        line: 697
+                        function: then
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                        line: 672
+                        function: runRouteWithinStack
+                        class: Illuminate\Routing\Router
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                        line: 636
+                        function: runRoute
+                        class: Illuminate\Routing\Router
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Routing\Router.php'
+                        line: 625
+                        function: dispatchToRoute
+                        class: Illuminate\Routing\Router
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php'
+                        line: 167
+                        function: dispatch
+                        class: Illuminate\Routing\Router
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 128
+                        function: 'Illuminate\Foundation\Http\{closure}'
+                        class: Illuminate\Foundation\Http\Kernel
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php'
+                        line: 21
+                        function: 'Illuminate\Pipeline\{closure}'
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php'
+                        line: 31
+                        function: handle
+                        class: Illuminate\Foundation\Http\Middleware\TransformsRequest
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 167
+                        function: handle
+                        class: Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php'
+                        line: 21
+                        function: 'Illuminate\Pipeline\{closure}'
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php'
+                        line: 40
+                        function: handle
+                        class: Illuminate\Foundation\Http\Middleware\TransformsRequest
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 167
+                        function: handle
+                        class: Illuminate\Foundation\Http\Middleware\TrimStrings
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ValidatePostSize.php'
+                        line: 27
+                        function: 'Illuminate\Pipeline\{closure}'
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 167
+                        function: handle
+                        class: Illuminate\Foundation\Http\Middleware\ValidatePostSize
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php'
+                        line: 86
+                        function: 'Illuminate\Pipeline\{closure}'
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 167
+                        function: handle
+                        class: Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\fruitcake\laravel-cors\src\HandleCors.php'
+                        line: 52
+                        function: 'Illuminate\Pipeline\{closure}'
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 167
+                        function: handle
+                        class: Fruitcake\Cors\HandleCors
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php'
+                        line: 39
+                        function: 'Illuminate\Pipeline\{closure}'
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 167
+                        function: handle
+                        class: Illuminate\Http\Middleware\TrustProxies
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php'
+                        line: 103
+                        function: 'Illuminate\Pipeline\{closure}'
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php'
+                        line: 142
+                        function: then
+                        class: Illuminate\Pipeline\Pipeline
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php'
+                        line: 111
+                        function: sendRequestThroughRouter
+                        class: Illuminate\Foundation\Http\Kernel
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                        line: 299
+                        function: handle
+                        class: Illuminate\Foundation\Http\Kernel
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                        line: 287
+                        function: callLaravelOrLumenRoute
+                        class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                        line: 89
+                        function: makeApiCall
+                        class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                        line: 45
+                        function: makeResponseCall
+                        class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Strategies\Responses\ResponseCalls.php'
+                        line: 35
+                        function: makeResponseCallIfConditionsPass
+                        class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Extractor.php'
+                        line: 222
+                        function: __invoke
+                        class: Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Extractor.php'
+                        line: 179
+                        function: iterateThroughStrategies
+                        class: Knuckles\Scribe\Extracting\Extractor
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Extracting\Extractor.php'
+                        line: 116
+                        function: fetchResponses
+                        class: Knuckles\Scribe\Extracting\Extractor
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\GroupedEndpoints\GroupedEndpointsFromApp.php'
+                        line: 117
+                        function: processRoute
+                        class: Knuckles\Scribe\Extracting\Extractor
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\GroupedEndpoints\GroupedEndpointsFromApp.php'
+                        line: 75
+                        function: extractEndpointsInfoFromLaravelApp
+                        class: Knuckles\Scribe\GroupedEndpoints\GroupedEndpointsFromApp
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\GroupedEndpoints\GroupedEndpointsFromApp.php'
+                        line: 51
+                        function: extractEndpointsInfoAndWriteToDisk
+                        class: Knuckles\Scribe\GroupedEndpoints\GroupedEndpointsFromApp
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\knuckleswtf\scribe\src\Commands\GenerateDocumentation.php'
+                        line: 48
+                        function: get
+                        class: Knuckles\Scribe\GroupedEndpoints\GroupedEndpointsFromApp
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php'
+                        line: 36
+                        function: handle
+                        class: Knuckles\Scribe\Commands\GenerateDocumentation
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\Util.php'
+                        line: 40
+                        function: 'Illuminate\Container\{closure}'
+                        class: Illuminate\Container\BoundMethod
+                        type: '::'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php'
+                        line: 93
+                        function: unwrapIfClosure
+                        class: Illuminate\Container\Util
+                        type: '::'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php'
+                        line: 37
+                        function: callBoundMethod
+                        class: Illuminate\Container\BoundMethod
+                        type: '::'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Container\Container.php'
+                        line: 653
+                        function: call
+                        class: Illuminate\Container\BoundMethod
+                        type: '::'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Console\Command.php'
+                        line: 136
+                        function: call
+                        class: Illuminate\Container\Container
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\symfony\console\Command\Command.php'
+                        line: 298
+                        function: execute
+                        class: Illuminate\Console\Command
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Console\Command.php'
+                        line: 121
+                        function: run
+                        class: Symfony\Component\Console\Command\Command
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\symfony\console\Application.php'
+                        line: 1005
+                        function: run
+                        class: Illuminate\Console\Command
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\symfony\console\Application.php'
+                        line: 299
+                        function: doRunCommand
+                        class: Symfony\Component\Console\Application
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\symfony\console\Application.php'
+                        line: 171
+                        function: doRun
+                        class: Symfony\Component\Console\Application
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Console\Application.php'
+                        line: 94
+                        function: run
+                        class: Symfony\Component\Console\Application
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php'
+                        line: 129
+                        function: run
+                        class: Illuminate\Console\Application
+                        type: '->'
+                      -
+                        file: 'C:\Users\Admn\Documents\Proyectos\Innovaweb\HuinganalReservaPabellon\artisan'
+                        line: 37
+                        function: handle
+                        class: Illuminate\Foundation\Console\Kernel
+                        type: '->'
+                    items:
+                      type: object
+      tags:
+        - Endpoints
+  /api/v1/patients/update:
+    post:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/auth/login/surgeon:
+    post:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/patients/store:
+    post:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/patients:
+    get:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  title: OK
+                  message: null
+                  data:
+                    patients: []
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  title:
+                    type: string
+                    example: OK
+                  message:
+                    type: string
+                    example: null
+                  data:
+                    type: object
+                    example:
+                      patients: []
+      tags:
+        - Endpoints
+  /api/v1/auth/login/secretary:
+    post:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/surgeon-teams/update:
+    post:
+      summary: ''
+      description: ''
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/pavilion-reservations/verification/calculate-time-box:
+    post:
+      summary: 'Calculate Time Boxes'
+      description: 'Returns total of the time boxes, If everything is okay, you''ll get a 200 OK response.'
+      parameters:
+        -
+          in: header
+          name: Authorization
+          description: ''
+          example: 'Bearer {YOUR_AUTH_KEY}'
+          schema:
+            type: string
+        -
+          in: header
+          name: Content-Type
+          description: ''
+          example: application/json
+          schema:
+            type: string
+        -
+          in: header
+          name: Accept
+          description: ''
+          example: application/json
+          schema:
+            type: string
+      responses: {  }
+      tags:
+        - 'Pavilion Reservations'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                surgeries_ids:
+                  type: array
+                  description: 'The arrays of ids of surgeries.'
+                  example:
+                    - 3
+                  items:
+                    type: integer
+              required:
+                - surgeries_ids
+tags:
+  -
+    name: 'Admin - Pavilion Reservations'
+    description: ''
+  -
+    name: Endpoints
+    description: ''
+  -
+    name: 'Pavilion Reservations'
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: ''
+security:
+  -
+    default: []

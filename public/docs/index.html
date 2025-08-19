@@ -1,0 +1,4132 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Huinganal API DOCS</title>
+
+    <link href="https://fonts.googleapis.com/css?family=PT+Sans&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../docs/css/theme-default.style.css" media="screen">
+    <link rel="stylesheet" href="../docs/css/theme-default.print.css" media="print">
+    <script src="../docs/js/theme-default-3.16.0.js"></script>
+
+    <link rel="stylesheet"
+          href="//unpkg.com/@highlightjs/cdn-assets@10.7.2/styles/obsidian.min.css">
+    <script src="//unpkg.com/@highlightjs/cdn-assets@10.7.2/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <script src="//cdn.jsdelivr.net/npm/lodash@4.17.10/lodash.min.js"></script>
+    <script>
+        var baseUrl = "http://localhost:8000";
+        var useCsrf = Boolean();
+        var csrfUrl = "/sanctum/csrf-cookie";
+    </script>
+    <script src="../docs/js/tryitout-3.16.0.js"></script>
+
+</head>
+
+<body data-languages="[&quot;javascript&quot;,&quot;php&quot;,&quot;python&quot;]">
+<a href="#" id="nav-button">
+      <span>
+        MENU
+        <img src="../docs/images/navbar.png" alt="navbar-image" />
+      </span>
+</a>
+<div class="tocify-wrapper">
+                <div class="lang-selector">
+                            <a href="#" data-language-name="javascript">javascript</a>
+                            <a href="#" data-language-name="php">php</a>
+                            <a href="#" data-language-name="python">python</a>
+                    </div>
+        <div class="search">
+        <input type="text" class="search" id="input-search" placeholder="Search">
+    </div>
+    <ul class="search-results"></ul>
+
+    <ul id="toc">
+    </ul>
+
+            <ul class="toc-footer" id="toc-footer">
+                            <li><a href="../docs/collection.json">View Postman collection</a></li>
+                            <li><a href="../docs/openapi.yaml">View OpenAPI spec</a></li>
+                            <li><a href="http://github.com/knuckleswtf/scribe">Documentation powered by Scribe ✍</a></li>
+                    </ul>
+            <ul class="toc-footer" id="last-updated">
+            <li>Last updated: December 15 2021</li>
+        </ul>
+</div>
+<div class="page-wrapper">
+    <div class="dark-box"></div>
+    <div class="content">
+        <h1>Introduction</h1>
+<p>Huinganal API DOCS</p>
+<p>Esta documentación tiene como objetivo proporcionar toda la información que necesitas para trabajar con nuestra API.</p>
+<aside>Ha medida que haces scroll, veras todos los endpoints disponibles para utilizar, con el tipo de peticiones y los parámetros que debes proporcionar para utilizar nuestra API.</aside>
+<blockquote>
+<p>Base URL</p>
+</blockquote>
+<pre><code class="language-yaml">http://localhost</code></pre>
+
+        <h1>Authenticating requests</h1>
+<p>To authenticate requests, include an <strong><code>Authorization</code></strong> header with the value <strong><code>"Bearer {YOUR_AUTH_KEY}"</code></strong>.</p>
+<p>All authenticated endpoints are marked with a <code>requires authentication</code> badge in the documentation below.</p>
+<p>El sistema utilizará un token proporcionado tras iniciar sesión con los diferentes usuarios.</p>
+
+        <h1 id="admin-pavilion-requests">Admin - Pavilion Requests</h1>
+
+    
+
+            <h2 id="admin-pavilion-requests-GETapi-v1-admin-pavilion-requests">Pavilion Requests</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Returns a list of all pavilion request, If everything is okay, you'll get a 200 OK response.</p>
+
+<span id="example-requests-GETapi-v1-admin-pavilion-requests">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/pavilion-requests"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;get(
+    'http://localhost:8000/api/v1/admin/pavilion-requests',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/admin/pavilion-requests'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-GETapi-v1-admin-pavilion-requests">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary>
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre>
+        </details>         <pre>
+
+<code class="language-json">{
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;title&quot;: &quot;OK&quot;,
+    &quot;message&quot;: null,
+    &quot;data&quot;: {
+        &quot;pavilion_requests&quot;: []
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-pavilion-requests" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-pavilion-requests"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-pavilion-requests"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-pavilion-requests" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-pavilion-requests"></code></pre>
+</span>
+<form id="form-GETapi-v1-admin-pavilion-requests" data-method="GET"
+      data-path="api/v1/admin/pavilion-requests"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-pavilion-requests', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-pavilion-requests"
+                    onclick="tryItOut('GETapi-v1-admin-pavilion-requests');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-pavilion-requests"
+                    onclick="cancelTryOut('GETapi-v1-admin-pavilion-requests');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-pavilion-requests" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/pavilion-requests</code></b>
+        </p>
+                <p>
+            <label id="auth-GETapi-v1-admin-pavilion-requests" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="GETapi-v1-admin-pavilion-requests"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="admin-pavilion-requests-POSTapi-v1-admin-pavilion-requests-reject">Reject Pavilion Request</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Allow reject a pavilion request, If everything is okay, you'll get a 200 OK response.</p>
+
+<span id="example-requests-POSTapi-v1-admin-pavilion-requests-reject">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/pavilion-requests/reject"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "pavilion_request_id": "rerum",
+    "request_status_message": "dolor"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/admin/pavilion-requests/reject',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'pavilion_request_id' =&gt; 'rerum',
+            'request_status_message' =&gt; 'dolor',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/admin/pavilion-requests/reject'
+payload = {
+    "pavilion_request_id": "rerum",
+    "request_status_message": "dolor"
+}
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers, json=payload)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-admin-pavilion-requests-reject">
+</span>
+<span id="execution-results-POSTapi-v1-admin-pavilion-requests-reject" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-admin-pavilion-requests-reject"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-admin-pavilion-requests-reject"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-admin-pavilion-requests-reject" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-admin-pavilion-requests-reject"></code></pre>
+</span>
+<form id="form-POSTapi-v1-admin-pavilion-requests-reject" data-method="POST"
+      data-path="api/v1/admin/pavilion-requests/reject"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-admin-pavilion-requests-reject', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-admin-pavilion-requests-reject"
+                    onclick="tryItOut('POSTapi-v1-admin-pavilion-requests-reject');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-admin-pavilion-requests-reject"
+                    onclick="cancelTryOut('POSTapi-v1-admin-pavilion-requests-reject');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-admin-pavilion-requests-reject" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/admin/pavilion-requests/reject</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-admin-pavilion-requests-reject" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-admin-pavilion-requests-reject"
+                                                                data-component="header"></label>
+        </p>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <p>
+            <b><code>pavilion_request_id</code></b>&nbsp;&nbsp;<small>The</small>     <i>optional</i> &nbsp;
+                <input type="text"
+               name="pavilion_request_id"
+               data-endpoint="POSTapi-v1-admin-pavilion-requests-reject"
+               value="rerum"
+               data-component="body" hidden>
+    <br>
+<p>id of the pavilion request.</p>
+        </p>
+                <p>
+            <b><code>request_status_message</code></b>&nbsp;&nbsp;<small>optional</small>     <i>optional</i> &nbsp;
+                <input type="text"
+               name="request_status_message"
+               data-endpoint="POSTapi-v1-admin-pavilion-requests-reject"
+               value="dolor"
+               data-component="body" hidden>
+    <br>
+<p>The message of the reject pavilion request.</p>
+        </p>
+        </form>
+
+            <h2 id="admin-pavilion-requests-POSTapi-v1-admin-pavilion-requests-accept">Accept Pavilion Request</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Allow accept a pavilion request, If everything is okay, you'll get a 200 OK response.</p>
+
+<span id="example-requests-POSTapi-v1-admin-pavilion-requests-accept">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/pavilion-requests/accept"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "pavilion_request_id": "harum"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/admin/pavilion-requests/accept',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'pavilion_request_id' =&gt; 'harum',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/admin/pavilion-requests/accept'
+payload = {
+    "pavilion_request_id": "harum"
+}
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers, json=payload)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-admin-pavilion-requests-accept">
+</span>
+<span id="execution-results-POSTapi-v1-admin-pavilion-requests-accept" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-admin-pavilion-requests-accept"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-admin-pavilion-requests-accept"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-admin-pavilion-requests-accept" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-admin-pavilion-requests-accept"></code></pre>
+</span>
+<form id="form-POSTapi-v1-admin-pavilion-requests-accept" data-method="POST"
+      data-path="api/v1/admin/pavilion-requests/accept"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-admin-pavilion-requests-accept', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-admin-pavilion-requests-accept"
+                    onclick="tryItOut('POSTapi-v1-admin-pavilion-requests-accept');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-admin-pavilion-requests-accept"
+                    onclick="cancelTryOut('POSTapi-v1-admin-pavilion-requests-accept');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-admin-pavilion-requests-accept" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/admin/pavilion-requests/accept</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-admin-pavilion-requests-accept" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-admin-pavilion-requests-accept"
+                                                                data-component="header"></label>
+        </p>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <p>
+            <b><code>pavilion_request_id</code></b>&nbsp;&nbsp;<small>The</small>     <i>optional</i> &nbsp;
+                <input type="text"
+               name="pavilion_request_id"
+               data-endpoint="POSTapi-v1-admin-pavilion-requests-accept"
+               value="harum"
+               data-component="body" hidden>
+    <br>
+<p>id of the pavilion request.</p>
+        </p>
+        </form>
+
+        <h1 id="endpoints">Endpoints</h1>
+
+    
+
+            <h2 id="endpoints-POSTapi-v1-auth-login-admin">POST api/v1/auth/login/admin</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-auth-login-admin">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/auth/login/admin"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/auth/login/admin',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/auth/login/admin'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-auth-login-admin">
+</span>
+<span id="execution-results-POSTapi-v1-auth-login-admin" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-auth-login-admin"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-auth-login-admin"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-auth-login-admin" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-auth-login-admin"></code></pre>
+</span>
+<form id="form-POSTapi-v1-auth-login-admin" data-method="POST"
+      data-path="api/v1/auth/login/admin"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-auth-login-admin', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-auth-login-admin"
+                    onclick="tryItOut('POSTapi-v1-auth-login-admin');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-auth-login-admin"
+                    onclick="cancelTryOut('POSTapi-v1-auth-login-admin');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-auth-login-admin" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/auth/login/admin</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-auth-login-admin" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-auth-login-admin"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-GETapi-v1-pavilion-requests-resources">GET api/v1/pavilion-requests/resources</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-pavilion-requests-resources">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/resources"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;get(
+    'http://localhost:8000/api/v1/pavilion-requests/resources',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/resources'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-GETapi-v1-pavilion-requests-resources">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary>
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre>
+        </details>         <pre>
+
+<code class="language-json">{
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;title&quot;: &quot;OK&quot;,
+    &quot;message&quot;: null,
+    &quot;data&quot;: {
+        &quot;pavilions&quot;: [
+            {
+                &quot;id&quot;: 1,
+                &quot;code&quot;: &quot;PAB-01&quot;,
+                &quot;name&quot;: &quot;Pabell&oacute;n 1&quot;,
+                &quot;description&quot;: &quot;Example 1&quot;,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 2,
+                &quot;code&quot;: &quot;PAB-02&quot;,
+                &quot;name&quot;: &quot;Pabell&oacute;n 2&quot;,
+                &quot;description&quot;: &quot;Example 2&quot;,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 3,
+                &quot;code&quot;: &quot;PAB-03&quot;,
+                &quot;name&quot;: &quot;Pabell&oacute;n 3&quot;,
+                &quot;description&quot;: &quot;Example 3&quot;,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 4,
+                &quot;code&quot;: &quot;PAB-04&quot;,
+                &quot;name&quot;: &quot;Pabell&oacute;n 4&quot;,
+                &quot;description&quot;: &quot;Example 4&quot;,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            }
+        ],
+        &quot;surgeries&quot;: [
+            {
+                &quot;id&quot;: 1,
+                &quot;code&quot;: &quot;1001&quot;,
+                &quot;iso&quot;: &quot;ISO-1001&quot;,
+                &quot;name&quot;: &quot;Blefaroplast&iacute;a inferior bilateral con anestesia general&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 700000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 2,
+                &quot;code&quot;: &quot;1002&quot;,
+                &quot;iso&quot;: &quot;ISO-1002&quot;,
+                &quot;name&quot;: &quot;Blefaroplast&iacute;a superior bilateral con anestesia general&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 700000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 3,
+                &quot;code&quot;: &quot;1003&quot;,
+                &quot;iso&quot;: &quot;ISO-1003&quot;,
+                &quot;name&quot;: &quot;Blefaroplast&iacute;a 4 parpados bilateral con anestesia general&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 950000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 350000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 4,
+                &quot;code&quot;: &quot;1004&quot;,
+                &quot;iso&quot;: &quot;ISO-1004&quot;,
+                &quot;name&quot;: &quot;Lifting completo&quot;,
+                &quot;time_block&quot;: &quot;04:30:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 1700000,
+                &quot;price_shared_room&quot;: 1500000,
+                &quot;price_anesthetist&quot;: 600000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 5,
+                &quot;code&quot;: &quot;1005&quot;,
+                &quot;iso&quot;: &quot;ISO-1005&quot;,
+                &quot;name&quot;: &quot;Minilifting&quot;,
+                &quot;time_block&quot;: &quot;03:00:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 1400000,
+                &quot;price_shared_room&quot;: 1200000,
+                &quot;price_anesthetist&quot;: 450000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 6,
+                &quot;code&quot;: &quot;1006&quot;,
+                &quot;iso&quot;: &quot;ISO-1006&quot;,
+                &quot;name&quot;: &quot;Lifting Cuello&quot;,
+                &quot;time_block&quot;: &quot;03:30:00&quot;,
+                &quot;price_ambulatory&quot;: 950000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 450000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 7,
+                &quot;code&quot;: &quot;1007&quot;,
+                &quot;iso&quot;: &quot;ISO-1007&quot;,
+                &quot;name&quot;: &quot;Implante ment&oacute;n&quot;,
+                &quot;time_block&quot;: &quot;02:00:00&quot;,
+                &quot;price_ambulatory&quot;: 650000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 8,
+                &quot;code&quot;: &quot;1008&quot;,
+                &quot;iso&quot;: &quot;ISO-1008&quot;,
+                &quot;name&quot;: &quot;Rinoplast&iacute;a&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 950000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 9,
+                &quot;code&quot;: &quot;1009&quot;,
+                &quot;iso&quot;: &quot;ISO-1009&quot;,
+                &quot;name&quot;: &quot;Rinoseptoplast&iacute;a&quot;,
+                &quot;time_block&quot;: &quot;02:00:00&quot;,
+                &quot;price_ambulatory&quot;: 1100000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 10,
+                &quot;code&quot;: &quot;1010&quot;,
+                &quot;iso&quot;: &quot;ISO-1010&quot;,
+                &quot;name&quot;: &quot;Otoplast&iacute;a&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 600000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 11,
+                &quot;code&quot;: &quot;1011&quot;,
+                &quot;iso&quot;: &quot;ISO-1011&quot;,
+                &quot;name&quot;: &quot;Bolas Bichat&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 600000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 250000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 12,
+                &quot;code&quot;: &quot;1012&quot;,
+                &quot;iso&quot;: &quot;ISO-1012&quot;,
+                &quot;name&quot;: &quot;Lipoinyecci&oacute;n Facial&quot;,
+                &quot;time_block&quot;: &quot;01:00:00&quot;,
+                &quot;price_ambulatory&quot;: 600000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 250000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 13,
+                &quot;code&quot;: &quot;2001&quot;,
+                &quot;iso&quot;: &quot;ISO-2001&quot;,
+                &quot;name&quot;: &quot;Abdominoplast&iacute;a&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 1650000,
+                &quot;price_shared_room&quot;: 1450000,
+                &quot;price_anesthetist&quot;: 400000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 14,
+                &quot;code&quot;: &quot;2002&quot;,
+                &quot;iso&quot;: &quot;ISO-2002&quot;,
+                &quot;name&quot;: &quot;Abdominoplast&iacute;a Flor de Lis&quot;,
+                &quot;time_block&quot;: &quot;03:00:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 1750000,
+                &quot;price_shared_room&quot;: 1550000,
+                &quot;price_anesthetist&quot;: 450000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 15,
+                &quot;code&quot;: &quot;2003&quot;,
+                &quot;iso&quot;: &quot;ISO-2003&quot;,
+                &quot;name&quot;: &quot;Abdominoplast&iacute;a Circunferencial&quot;,
+                &quot;time_block&quot;: &quot;04:00:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 2700000,
+                &quot;price_shared_room&quot;: 2500000,
+                &quot;price_anesthetist&quot;: 550000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 16,
+                &quot;code&quot;: &quot;2004&quot;,
+                &quot;iso&quot;: &quot;ISO-2004&quot;,
+                &quot;name&quot;: &quot;Miniabdominoplast&iacute;a&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 1150000,
+                &quot;price_individual_room&quot;: 1550000,
+                &quot;price_shared_room&quot;: 1350000,
+                &quot;price_anesthetist&quot;: 400000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 17,
+                &quot;code&quot;: &quot;2005&quot;,
+                &quot;iso&quot;: &quot;ISO-2005&quot;,
+                &quot;name&quot;: &quot;Resecci&oacute;n cicatriz abdominal&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 800000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 250000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 18,
+                &quot;code&quot;: &quot;2006&quot;,
+                &quot;iso&quot;: &quot;ISO-2006&quot;,
+                &quot;name&quot;: &quot;Correcci&oacute;n cicatriz&quot;,
+                &quot;time_block&quot;: &quot;02:00:00&quot;,
+                &quot;price_ambulatory&quot;: 650000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 250000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 19,
+                &quot;code&quot;: &quot;2007&quot;,
+                &quot;iso&quot;: &quot;ISO-2007&quot;,
+                &quot;name&quot;: &quot;Ginecomast&iacute;a (4)&quot;,
+                &quot;time_block&quot;: &quot;03:00:00&quot;,
+                &quot;price_ambulatory&quot;: 1100000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 20,
+                &quot;code&quot;: &quot;2008&quot;,
+                &quot;iso&quot;: &quot;ISO-2008&quot;,
+                &quot;name&quot;: &quot;Implante Gl&uacute;teo&quot;,
+                &quot;time_block&quot;: &quot;04:00:00&quot;,
+                &quot;price_ambulatory&quot;: 1000000,
+                &quot;price_individual_room&quot;: 1400000,
+                &quot;price_shared_room&quot;: 1200000,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 21,
+                &quot;code&quot;: &quot;2009&quot;,
+                &quot;iso&quot;: &quot;ISO-2009&quot;,
+                &quot;name&quot;: &quot;Retiro Implante Gl&uacute;teo&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 750000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 250000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 22,
+                &quot;code&quot;: &quot;2010&quot;,
+                &quot;iso&quot;: &quot;ISO-2010&quot;,
+                &quot;name&quot;: &quot;Lipectom&iacute;a y/o Lifting de Muslos&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 1100000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 23,
+                &quot;code&quot;: &quot;2011&quot;,
+                &quot;iso&quot;: &quot;ISO-2011&quot;,
+                &quot;name&quot;: &quot;Lipectom&iacute;a y/o Lifting de Brazos (Braqueoplast&iacute;a)&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 950000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 24,
+                &quot;code&quot;: &quot;2012&quot;,
+                &quot;iso&quot;: &quot;ISO-2012&quot;,
+                &quot;name&quot;: &quot;Implante Pantorrilla&quot;,
+                &quot;time_block&quot;: &quot;03:30:00&quot;,
+                &quot;price_ambulatory&quot;: 900000,
+                &quot;price_individual_room&quot;: 1300000,
+                &quot;price_shared_room&quot;: 1100000,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 25,
+                &quot;code&quot;: &quot;2013&quot;,
+                &quot;iso&quot;: &quot;ISO-2013&quot;,
+                &quot;name&quot;: &quot;Retiro Implante Pantorrilla&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 750000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 26,
+                &quot;code&quot;: &quot;2014&quot;,
+                &quot;iso&quot;: &quot;ISO-2014&quot;,
+                &quot;name&quot;: &quot;Hernia Umbilical en Abdominoplast&iacute;a&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 390000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 150000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 27,
+                &quot;code&quot;: &quot;2015&quot;,
+                &quot;iso&quot;: &quot;ISO-2015&quot;,
+                &quot;name&quot;: &quot;Hernia Umbilical&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 950000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 28,
+                &quot;code&quot;: &quot;2016&quot;,
+                &quot;iso&quot;: &quot;ISO-2016&quot;,
+                &quot;name&quot;: &quot;Hernia Inguinal&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 950000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 29,
+                &quot;code&quot;: &quot;2017&quot;,
+                &quot;iso&quot;: &quot;ISO-2017&quot;,
+                &quot;name&quot;: &quot;Lipoinyecci&oacute;n Grasa Gl&uacute;tea en Lipoaspiraci&oacute;n&quot;,
+                &quot;time_block&quot;: &quot;02:00:00&quot;,
+                &quot;price_ambulatory&quot;: 200000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 0,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 2,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 30,
+                &quot;code&quot;: &quot;3001&quot;,
+                &quot;iso&quot;: &quot;ISO-3001&quot;,
+                &quot;name&quot;: &quot;Liposucci&oacute;n Menor&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 800000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 3,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 31,
+                &quot;code&quot;: &quot;3002&quot;,
+                &quot;iso&quot;: &quot;ISO-3002&quot;,
+                &quot;name&quot;: &quot;Liposucci&oacute;n Mediana&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 1000000,
+                &quot;price_individual_room&quot;: 1400000,
+                &quot;price_shared_room&quot;: 1200000,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 3,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 32,
+                &quot;code&quot;: &quot;3003&quot;,
+                &quot;iso&quot;: &quot;ISO-3003&quot;,
+                &quot;name&quot;: &quot;Liposucci&oacute;n Mayor&quot;,
+                &quot;time_block&quot;: &quot;03:30:00&quot;,
+                &quot;price_ambulatory&quot;: 1200000,
+                &quot;price_individual_room&quot;: 1600000,
+                &quot;price_shared_room&quot;: 1400000,
+                &quot;price_anesthetist&quot;: 425000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 3,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 33,
+                &quot;code&quot;: &quot;3004&quot;,
+                &quot;iso&quot;: &quot;ISO-3004&quot;,
+                &quot;name&quot;: &quot;Liposucci&oacute;n de Papada o axila o rodillas (cirug&iacute;a &uacute;nica)&quot;,
+                &quot;time_block&quot;: &quot;01:00:00&quot;,
+                &quot;price_ambulatory&quot;: 700000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 3,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 34,
+                &quot;code&quot;: &quot;3005&quot;,
+                &quot;iso&quot;: &quot;ISO-3005&quot;,
+                &quot;name&quot;: &quot;Liposucci&oacute;n de Muslos (cirug&iacute;a &uacute;nica)&quot;,
+                &quot;time_block&quot;: &quot;02:00:00&quot;,
+                &quot;price_ambulatory&quot;: 800000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 3,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 35,
+                &quot;code&quot;: &quot;3006&quot;,
+                &quot;iso&quot;: &quot;ISO-3006&quot;,
+                &quot;name&quot;: &quot;Liposucci&oacute;n de Brazos (cirug&iacute;a &uacute;nica)&quot;,
+                &quot;time_block&quot;: &quot;01:30:00&quot;,
+                &quot;price_ambulatory&quot;: 750000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 3,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 36,
+                &quot;code&quot;: &quot;4001&quot;,
+                &quot;iso&quot;: &quot;ISO-4001&quot;,
+                &quot;name&quot;: &quot;Implante de pr&oacute;tesis mamarias&quot;,
+                &quot;time_block&quot;: &quot;02:00:00&quot;,
+                &quot;price_ambulatory&quot;: 900000,
+                &quot;price_individual_room&quot;: 1300000,
+                &quot;price_shared_room&quot;: 1100000,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 4,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 37,
+                &quot;code&quot;: &quot;4002&quot;,
+                &quot;iso&quot;: &quot;ISO-4002&quot;,
+                &quot;name&quot;: &quot;Pexia mamaria (2) (4)&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 1100000,
+                &quot;price_individual_room&quot;: 1500000,
+                &quot;price_shared_room&quot;: 1300000,
+                &quot;price_anesthetist&quot;: 375000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 4,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 38,
+                &quot;code&quot;: &quot;4003&quot;,
+                &quot;iso&quot;: &quot;ISO-4003&quot;,
+                &quot;name&quot;: &quot;Reducci&oacute;n mamaria (4)&quot;,
+                &quot;time_block&quot;: &quot;03:00:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 1600000,
+                &quot;price_shared_room&quot;: 1400000,
+                &quot;price_anesthetist&quot;: 450000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 4,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 39,
+                &quot;code&quot;: &quot;4004&quot;,
+                &quot;iso&quot;: &quot;ISO-4004&quot;,
+                &quot;name&quot;: &quot;Recambio de pr&oacute;tesis mamarias (4)&quot;,
+                &quot;time_block&quot;: &quot;02:30:00&quot;,
+                &quot;price_ambulatory&quot;: 900000,
+                &quot;price_individual_room&quot;: 1300000,
+                &quot;price_shared_room&quot;: 1100000,
+                &quot;price_anesthetist&quot;: 300000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 4,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 40,
+                &quot;code&quot;: &quot;4005&quot;,
+                &quot;iso&quot;: &quot;ISO-4005&quot;,
+                &quot;name&quot;: &quot;Retiro de pr&oacute;tesis mamaria&quot;,
+                &quot;time_block&quot;: &quot;02:00:00&quot;,
+                &quot;price_ambulatory&quot;: 800000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: 250000,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 4,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 41,
+                &quot;code&quot;: &quot;2001&quot;,
+                &quot;iso&quot;: &quot;ISO-2001&quot;,
+                &quot;name&quot;: &quot;Abdominoplast&iacute;a + Liposucci&oacute;n Menor&quot;,
+                &quot;time_block&quot;: &quot;04:00:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 1850000,
+                &quot;price_shared_room&quot;: 1650000,
+                &quot;price_anesthetist&quot;: 450000,
+                &quot;combined_surgery&quot;: [
+                    13,
+                    30
+                ],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 5,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 42,
+                &quot;code&quot;: &quot;2002&quot;,
+                &quot;iso&quot;: &quot;ISO-2002&quot;,
+                &quot;name&quot;: &quot;Abdominoplast&iacute;a + Liposucci&oacute;n Mediana&quot;,
+                &quot;time_block&quot;: &quot;05:00:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 2400000,
+                &quot;price_shared_room&quot;: 2200000,
+                &quot;price_anesthetist&quot;: 550000,
+                &quot;combined_surgery&quot;: [
+                    13,
+                    31
+                ],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 5,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 43,
+                &quot;code&quot;: &quot;2003&quot;,
+                &quot;iso&quot;: &quot;ISO-2003&quot;,
+                &quot;name&quot;: &quot;Abdominoplast&iacute;a + Liposucci&oacute;n Mayor&quot;,
+                &quot;time_block&quot;: &quot;06:00:00&quot;,
+                &quot;price_ambulatory&quot;: null,
+                &quot;price_individual_room&quot;: 2475000,
+                &quot;price_shared_room&quot;: 2275000,
+                &quot;price_anesthetist&quot;: 650000,
+                &quot;combined_surgery&quot;: [
+                    13,
+                    32
+                ],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 5,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 44,
+                &quot;code&quot;: &quot;6001&quot;,
+                &quot;iso&quot;: &quot;ISO-6001&quot;,
+                &quot;name&quot;: &quot;Nevus o Lunares (4)&quot;,
+                &quot;time_block&quot;: &quot;01:00:00&quot;,
+                &quot;price_ambulatory&quot;: 300000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: null,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 6,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 45,
+                &quot;code&quot;: &quot;6002&quot;,
+                &quot;iso&quot;: &quot;ISO-6002&quot;,
+                &quot;name&quot;: &quot;Segundo d&iacute;a de hospitalizaci&oacute;n&quot;,
+                &quot;time_block&quot;: &quot;00:00:00&quot;,
+                &quot;price_ambulatory&quot;: 300000,
+                &quot;price_individual_room&quot;: null,
+                &quot;price_shared_room&quot;: null,
+                &quot;price_anesthetist&quot;: null,
+                &quot;combined_surgery&quot;: [],
+                &quot;is_active&quot;: 1,
+                &quot;surgery_category_id&quot;: 6,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            }
+        ],
+        &quot;surgery_categories&quot;: [
+            {
+                &quot;id&quot;: 1,
+                &quot;name&quot;: &quot;Cr&aacute;neo&quot;,
+                &quot;is_combined&quot;: 0,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 2,
+                &quot;name&quot;: &quot;Abdomen y EXT&quot;,
+                &quot;is_combined&quot;: 0,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 3,
+                &quot;name&quot;: &quot;Liposucci&oacute;n&quot;,
+                &quot;is_combined&quot;: 0,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 4,
+                &quot;name&quot;: &quot;Mamas&quot;,
+                &quot;is_combined&quot;: 0,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 5,
+                &quot;name&quot;: &quot;CX Combinadas (5)&quot;,
+                &quot;is_combined&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            },
+            {
+                &quot;id&quot;: 6,
+                &quot;name&quot;: &quot;Otros&quot;,
+                &quot;is_combined&quot;: 0,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;
+            }
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-pavilion-requests-resources" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-pavilion-requests-resources"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-pavilion-requests-resources"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-pavilion-requests-resources" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-pavilion-requests-resources"></code></pre>
+</span>
+<form id="form-GETapi-v1-pavilion-requests-resources" data-method="GET"
+      data-path="api/v1/pavilion-requests/resources"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-pavilion-requests-resources', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-pavilion-requests-resources"
+                    onclick="tryItOut('GETapi-v1-pavilion-requests-resources');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-pavilion-requests-resources"
+                    onclick="cancelTryOut('GETapi-v1-pavilion-requests-resources');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-pavilion-requests-resources" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/pavilion-requests/resources</code></b>
+        </p>
+                <p>
+            <label id="auth-GETapi-v1-pavilion-requests-resources" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="GETapi-v1-pavilion-requests-resources"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-POSTapi-v1-surgeon-teams-store">POST api/v1/surgeon-teams/store</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-surgeon-teams-store">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/surgeon-teams/store"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/surgeon-teams/store',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/surgeon-teams/store'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-surgeon-teams-store">
+</span>
+<span id="execution-results-POSTapi-v1-surgeon-teams-store" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-surgeon-teams-store"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-surgeon-teams-store"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-surgeon-teams-store" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-surgeon-teams-store"></code></pre>
+</span>
+<form id="form-POSTapi-v1-surgeon-teams-store" data-method="POST"
+      data-path="api/v1/surgeon-teams/store"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-surgeon-teams-store', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-surgeon-teams-store"
+                    onclick="tryItOut('POSTapi-v1-surgeon-teams-store');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-surgeon-teams-store"
+                    onclick="cancelTryOut('POSTapi-v1-surgeon-teams-store');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-surgeon-teams-store" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/surgeon-teams/store</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-surgeon-teams-store" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-surgeon-teams-store"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-GETapi-v1-surgeon-teams">GET api/v1/surgeon-teams</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-surgeon-teams">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/surgeon-teams"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;get(
+    'http://localhost:8000/api/v1/surgeon-teams',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/surgeon-teams'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-GETapi-v1-surgeon-teams">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary>
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre>
+        </details>         <pre>
+
+<code class="language-json">{
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;title&quot;: &quot;OK&quot;,
+    &quot;message&quot;: null,
+    &quot;data&quot;: {
+        &quot;surgeon_teams&quot;: [
+            {
+                &quot;id&quot;: 1,
+                &quot;id_number&quot;: &quot;22.222.222-2&quot;,
+                &quot;id_number_type&quot;: &quot;RUT&quot;,
+                &quot;first_name&quot;: &quot;Team&quot;,
+                &quot;last_name&quot;: &quot;Cirujano Two&quot;,
+                &quot;second_last_name&quot;: &quot;&quot;,
+                &quot;address&quot;: &quot;Direcci&oacute;n 123&quot;,
+                &quot;phone_code&quot;: &quot;+56&quot;,
+                &quot;phone&quot;: 987654321,
+                &quot;role&quot;: &quot;Cirujano&quot;,
+                &quot;is_principal&quot;: 1,
+                &quot;surgeon_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;full_name&quot;: &quot;Team Cirujano Two&quot;
+            },
+            {
+                &quot;id&quot;: 2,
+                &quot;id_number&quot;: &quot;33.333.333-3&quot;,
+                &quot;id_number_type&quot;: &quot;RUT&quot;,
+                &quot;first_name&quot;: &quot;Team&quot;,
+                &quot;last_name&quot;: &quot;Arsenalero Three&quot;,
+                &quot;second_last_name&quot;: &quot;&quot;,
+                &quot;address&quot;: &quot;Direcci&oacute;n 123&quot;,
+                &quot;phone_code&quot;: &quot;+56&quot;,
+                &quot;phone&quot;: 987654321,
+                &quot;role&quot;: &quot;Arsenalero&quot;,
+                &quot;is_principal&quot;: 1,
+                &quot;surgeon_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;full_name&quot;: &quot;Team Arsenalero Three&quot;
+            },
+            {
+                &quot;id&quot;: 3,
+                &quot;id_number&quot;: &quot;4.4.4-4&quot;,
+                &quot;id_number_type&quot;: &quot;RUT&quot;,
+                &quot;first_name&quot;: &quot;Team&quot;,
+                &quot;last_name&quot;: &quot;Anestesista Four&quot;,
+                &quot;second_last_name&quot;: &quot;&quot;,
+                &quot;address&quot;: &quot;Direcci&oacute;n 123&quot;,
+                &quot;phone_code&quot;: &quot;+56&quot;,
+                &quot;phone&quot;: 987654321,
+                &quot;role&quot;: &quot;Anestesista&quot;,
+                &quot;is_principal&quot;: 1,
+                &quot;surgeon_id&quot;: 1,
+                &quot;created_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;updated_at&quot;: &quot;2021-12-15T12:39:28.000000Z&quot;,
+                &quot;full_name&quot;: &quot;Team Anestesista Four&quot;
+            }
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-surgeon-teams" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-surgeon-teams"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-surgeon-teams"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-surgeon-teams" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-surgeon-teams"></code></pre>
+</span>
+<form id="form-GETapi-v1-surgeon-teams" data-method="GET"
+      data-path="api/v1/surgeon-teams"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-surgeon-teams', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-surgeon-teams"
+                    onclick="tryItOut('GETapi-v1-surgeon-teams');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-surgeon-teams"
+                    onclick="cancelTryOut('GETapi-v1-surgeon-teams');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-surgeon-teams" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/surgeon-teams</code></b>
+        </p>
+                <p>
+            <label id="auth-GETapi-v1-surgeon-teams" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="GETapi-v1-surgeon-teams"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-POSTapi-v1-pavilion-requests-store">POST api/v1/pavilion-requests/store</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-pavilion-requests-store">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/store"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/pavilion-requests/store',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/store'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-pavilion-requests-store">
+</span>
+<span id="execution-results-POSTapi-v1-pavilion-requests-store" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-pavilion-requests-store"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-pavilion-requests-store"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-pavilion-requests-store" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-pavilion-requests-store"></code></pre>
+</span>
+<form id="form-POSTapi-v1-pavilion-requests-store" data-method="POST"
+      data-path="api/v1/pavilion-requests/store"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-pavilion-requests-store', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-pavilion-requests-store"
+                    onclick="tryItOut('POSTapi-v1-pavilion-requests-store');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-pavilion-requests-store"
+                    onclick="cancelTryOut('POSTapi-v1-pavilion-requests-store');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-pavilion-requests-store" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/pavilion-requests/store</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-pavilion-requests-store" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-pavilion-requests-store"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id">GET api/v1/pavilion-requests/surgeon-team-by-surgeon-id</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/surgeon-team-by-surgeon-id"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;get(
+    'http://localhost:8000/api/v1/pavilion-requests/surgeon-team-by-surgeon-id',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/surgeon-team-by-surgeon-id'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary>
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre>
+        </details>         <pre>
+
+<code class="language-json">{
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;title&quot;: &quot;OK&quot;,
+    &quot;message&quot;: null,
+    &quot;data&quot;: {
+        &quot;surgeon_teams&quot;: []
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id"></code></pre>
+</span>
+<form id="form-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id" data-method="GET"
+      data-path="api/v1/pavilion-requests/surgeon-team-by-surgeon-id"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id"
+                    onclick="tryItOut('GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id"
+                    onclick="cancelTryOut('GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/pavilion-requests/surgeon-team-by-surgeon-id</code></b>
+        </p>
+                <p>
+            <label id="auth-GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="GETapi-v1-pavilion-requests-surgeon-team-by-surgeon-id"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-GETapi-v1-pavilion-requests-find-patient-by-id-number">GET api/v1/pavilion-requests/find-patient-by-id-number</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-pavilion-requests-find-patient-by-id-number">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/find-patient-by-id-number"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;get(
+    'http://localhost:8000/api/v1/pavilion-requests/find-patient-by-id-number',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/find-patient-by-id-number'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-GETapi-v1-pavilion-requests-find-patient-by-id-number">
+            <blockquote>
+            <p>Example response (404):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary>
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre>
+        </details>         <pre>
+
+<code class="language-json">{
+    &quot;status&quot;: &quot;error&quot;,
+    &quot;title&quot;: &quot;Not Found&quot;,
+    &quot;message&quot;: null,
+    &quot;data&quot;: {
+        &quot;id_number&quot;: null
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-pavilion-requests-find-patient-by-id-number" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-pavilion-requests-find-patient-by-id-number"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-pavilion-requests-find-patient-by-id-number"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-pavilion-requests-find-patient-by-id-number" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-pavilion-requests-find-patient-by-id-number"></code></pre>
+</span>
+<form id="form-GETapi-v1-pavilion-requests-find-patient-by-id-number" data-method="GET"
+      data-path="api/v1/pavilion-requests/find-patient-by-id-number"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-pavilion-requests-find-patient-by-id-number', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-pavilion-requests-find-patient-by-id-number"
+                    onclick="tryItOut('GETapi-v1-pavilion-requests-find-patient-by-id-number');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-pavilion-requests-find-patient-by-id-number"
+                    onclick="cancelTryOut('GETapi-v1-pavilion-requests-find-patient-by-id-number');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-pavilion-requests-find-patient-by-id-number" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/pavilion-requests/find-patient-by-id-number</code></b>
+        </p>
+                <p>
+            <label id="auth-GETapi-v1-pavilion-requests-find-patient-by-id-number" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="GETapi-v1-pavilion-requests-find-patient-by-id-number"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-GETapi-v1-pavilion-requests-pavilion-schedules-weekly">GET api/v1/pavilion-requests/pavilion-schedules-weekly</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-pavilion-requests-pavilion-schedules-weekly">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/pavilion-schedules-weekly"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;get(
+    'http://localhost:8000/api/v1/pavilion-requests/pavilion-schedules-weekly',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/pavilion-schedules-weekly'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-GETapi-v1-pavilion-requests-pavilion-schedules-weekly">
+            <blockquote>
+            <p>Example response (500):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary>
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre>
+        </details>         <pre>
+
+<code class="language-json">{
+    &quot;message&quot;: &quot;Trying to get property 'surgeon_blocks' of non-object&quot;,
+    &quot;exception&quot;: &quot;ErrorException&quot;,
+    &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\app\\Http\\Controllers\\Api\\V1\\PavilionRequest\\PavilionReservationController.php&quot;,
+    &quot;line&quot;: 46,
+    &quot;trace&quot;: [
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\app\\Http\\Controllers\\Api\\V1\\PavilionRequest\\PavilionReservationController.php&quot;,
+            &quot;line&quot;: 46,
+            &quot;function&quot;: &quot;handleError&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Bootstrap\\HandleExceptions&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\ControllerDispatcher.php&quot;,
+            &quot;line&quot;: 48,
+            &quot;function&quot;: &quot;pavilionSchedulesWeekly&quot;,
+            &quot;class&quot;: &quot;App\\Http\\Controllers\\Api\\V1\\PavilionRequest\\PavilionReservationController&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php&quot;,
+            &quot;line&quot;: 262,
+            &quot;function&quot;: &quot;dispatch&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Routing\\ControllerDispatcher&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php&quot;,
+            &quot;line&quot;: 205,
+            &quot;function&quot;: &quot;runController&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Routing\\Route&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php&quot;,
+            &quot;line&quot;: 695,
+            &quot;function&quot;: &quot;run&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Routing\\Route&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 128,
+            &quot;function&quot;: &quot;Illuminate\\Routing\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Routing\\Router&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 103,
+            &quot;function&quot;: &quot;Illuminate\\Pipeline\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php&quot;,
+            &quot;line&quot;: 697,
+            &quot;function&quot;: &quot;then&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php&quot;,
+            &quot;line&quot;: 672,
+            &quot;function&quot;: &quot;runRouteWithinStack&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Routing\\Router&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php&quot;,
+            &quot;line&quot;: 636,
+            &quot;function&quot;: &quot;runRoute&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Routing\\Router&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php&quot;,
+            &quot;line&quot;: 625,
+            &quot;function&quot;: &quot;dispatchToRoute&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Routing\\Router&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php&quot;,
+            &quot;line&quot;: 167,
+            &quot;function&quot;: &quot;dispatch&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Routing\\Router&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 128,
+            &quot;function&quot;: &quot;Illuminate\\Foundation\\Http\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Kernel&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php&quot;,
+            &quot;line&quot;: 21,
+            &quot;function&quot;: &quot;Illuminate\\Pipeline\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull.php&quot;,
+            &quot;line&quot;: 31,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 167,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php&quot;,
+            &quot;line&quot;: 21,
+            &quot;function&quot;: &quot;Illuminate\\Pipeline\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TrimStrings.php&quot;,
+            &quot;line&quot;: 40,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 167,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Middleware\\TrimStrings&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\ValidatePostSize.php&quot;,
+            &quot;line&quot;: 27,
+            &quot;function&quot;: &quot;Illuminate\\Pipeline\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 167,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Middleware\\ValidatePostSize&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance.php&quot;,
+            &quot;line&quot;: 86,
+            &quot;function&quot;: &quot;Illuminate\\Pipeline\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 167,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\fruitcake\\laravel-cors\\src\\HandleCors.php&quot;,
+            &quot;line&quot;: 52,
+            &quot;function&quot;: &quot;Illuminate\\Pipeline\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 167,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Fruitcake\\Cors\\HandleCors&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\TrustProxies.php&quot;,
+            &quot;line&quot;: 39,
+            &quot;function&quot;: &quot;Illuminate\\Pipeline\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 167,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Http\\Middleware\\TrustProxies&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php&quot;,
+            &quot;line&quot;: 103,
+            &quot;function&quot;: &quot;Illuminate\\Pipeline\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php&quot;,
+            &quot;line&quot;: 142,
+            &quot;function&quot;: &quot;then&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Pipeline\\Pipeline&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php&quot;,
+            &quot;line&quot;: 111,
+            &quot;function&quot;: &quot;sendRequestThroughRouter&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Kernel&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Extracting\\Strategies\\Responses\\ResponseCalls.php&quot;,
+            &quot;line&quot;: 299,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Http\\Kernel&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Extracting\\Strategies\\Responses\\ResponseCalls.php&quot;,
+            &quot;line&quot;: 287,
+            &quot;function&quot;: &quot;callLaravelOrLumenRoute&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Extracting\\Strategies\\Responses\\ResponseCalls&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Extracting\\Strategies\\Responses\\ResponseCalls.php&quot;,
+            &quot;line&quot;: 89,
+            &quot;function&quot;: &quot;makeApiCall&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Extracting\\Strategies\\Responses\\ResponseCalls&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Extracting\\Strategies\\Responses\\ResponseCalls.php&quot;,
+            &quot;line&quot;: 45,
+            &quot;function&quot;: &quot;makeResponseCall&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Extracting\\Strategies\\Responses\\ResponseCalls&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Extracting\\Strategies\\Responses\\ResponseCalls.php&quot;,
+            &quot;line&quot;: 35,
+            &quot;function&quot;: &quot;makeResponseCallIfConditionsPass&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Extracting\\Strategies\\Responses\\ResponseCalls&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Extracting\\Extractor.php&quot;,
+            &quot;line&quot;: 222,
+            &quot;function&quot;: &quot;__invoke&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Extracting\\Strategies\\Responses\\ResponseCalls&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Extracting\\Extractor.php&quot;,
+            &quot;line&quot;: 179,
+            &quot;function&quot;: &quot;iterateThroughStrategies&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Extracting\\Extractor&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Extracting\\Extractor.php&quot;,
+            &quot;line&quot;: 116,
+            &quot;function&quot;: &quot;fetchResponses&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Extracting\\Extractor&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\GroupedEndpoints\\GroupedEndpointsFromApp.php&quot;,
+            &quot;line&quot;: 117,
+            &quot;function&quot;: &quot;processRoute&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Extracting\\Extractor&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\GroupedEndpoints\\GroupedEndpointsFromApp.php&quot;,
+            &quot;line&quot;: 75,
+            &quot;function&quot;: &quot;extractEndpointsInfoFromLaravelApp&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\GroupedEndpoints\\GroupedEndpointsFromApp&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\GroupedEndpoints\\GroupedEndpointsFromApp.php&quot;,
+            &quot;line&quot;: 51,
+            &quot;function&quot;: &quot;extractEndpointsInfoAndWriteToDisk&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\GroupedEndpoints\\GroupedEndpointsFromApp&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\knuckleswtf\\scribe\\src\\Commands\\GenerateDocumentation.php&quot;,
+            &quot;line&quot;: 48,
+            &quot;function&quot;: &quot;get&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\GroupedEndpoints\\GroupedEndpointsFromApp&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php&quot;,
+            &quot;line&quot;: 36,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Knuckles\\Scribe\\Commands\\GenerateDocumentation&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php&quot;,
+            &quot;line&quot;: 40,
+            &quot;function&quot;: &quot;Illuminate\\Container\\{closure}&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Container\\BoundMethod&quot;,
+            &quot;type&quot;: &quot;::&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php&quot;,
+            &quot;line&quot;: 93,
+            &quot;function&quot;: &quot;unwrapIfClosure&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Container\\Util&quot;,
+            &quot;type&quot;: &quot;::&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php&quot;,
+            &quot;line&quot;: 37,
+            &quot;function&quot;: &quot;callBoundMethod&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Container\\BoundMethod&quot;,
+            &quot;type&quot;: &quot;::&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php&quot;,
+            &quot;line&quot;: 653,
+            &quot;function&quot;: &quot;call&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Container\\BoundMethod&quot;,
+            &quot;type&quot;: &quot;::&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php&quot;,
+            &quot;line&quot;: 136,
+            &quot;function&quot;: &quot;call&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Container\\Container&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\symfony\\console\\Command\\Command.php&quot;,
+            &quot;line&quot;: 298,
+            &quot;function&quot;: &quot;execute&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Console\\Command&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php&quot;,
+            &quot;line&quot;: 121,
+            &quot;function&quot;: &quot;run&quot;,
+            &quot;class&quot;: &quot;Symfony\\Component\\Console\\Command\\Command&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\symfony\\console\\Application.php&quot;,
+            &quot;line&quot;: 1005,
+            &quot;function&quot;: &quot;run&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Console\\Command&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\symfony\\console\\Application.php&quot;,
+            &quot;line&quot;: 299,
+            &quot;function&quot;: &quot;doRunCommand&quot;,
+            &quot;class&quot;: &quot;Symfony\\Component\\Console\\Application&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\symfony\\console\\Application.php&quot;,
+            &quot;line&quot;: 171,
+            &quot;function&quot;: &quot;doRun&quot;,
+            &quot;class&quot;: &quot;Symfony\\Component\\Console\\Application&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Application.php&quot;,
+            &quot;line&quot;: 94,
+            &quot;function&quot;: &quot;run&quot;,
+            &quot;class&quot;: &quot;Symfony\\Component\\Console\\Application&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php&quot;,
+            &quot;line&quot;: 129,
+            &quot;function&quot;: &quot;run&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Console\\Application&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        },
+        {
+            &quot;file&quot;: &quot;D:\\Users\\Willywes\\Documents\\GitHub\\HuinganalReservaPabellon\\artisan&quot;,
+            &quot;line&quot;: 37,
+            &quot;function&quot;: &quot;handle&quot;,
+            &quot;class&quot;: &quot;Illuminate\\Foundation\\Console\\Kernel&quot;,
+            &quot;type&quot;: &quot;-&gt;&quot;
+        }
+    ]
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-pavilion-requests-pavilion-schedules-weekly" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-pavilion-requests-pavilion-schedules-weekly"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-pavilion-requests-pavilion-schedules-weekly"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-pavilion-requests-pavilion-schedules-weekly" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-pavilion-requests-pavilion-schedules-weekly"></code></pre>
+</span>
+<form id="form-GETapi-v1-pavilion-requests-pavilion-schedules-weekly" data-method="GET"
+      data-path="api/v1/pavilion-requests/pavilion-schedules-weekly"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-pavilion-requests-pavilion-schedules-weekly', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-pavilion-requests-pavilion-schedules-weekly"
+                    onclick="tryItOut('GETapi-v1-pavilion-requests-pavilion-schedules-weekly');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-pavilion-requests-pavilion-schedules-weekly"
+                    onclick="cancelTryOut('GETapi-v1-pavilion-requests-pavilion-schedules-weekly');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-pavilion-requests-pavilion-schedules-weekly" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/pavilion-requests/pavilion-schedules-weekly</code></b>
+        </p>
+                <p>
+            <label id="auth-GETapi-v1-pavilion-requests-pavilion-schedules-weekly" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="GETapi-v1-pavilion-requests-pavilion-schedules-weekly"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-POSTapi-v1-patients-update">POST api/v1/patients/update</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-patients-update">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/patients/update"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/patients/update',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/patients/update'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-patients-update">
+</span>
+<span id="execution-results-POSTapi-v1-patients-update" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-patients-update"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-patients-update"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-patients-update" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-patients-update"></code></pre>
+</span>
+<form id="form-POSTapi-v1-patients-update" data-method="POST"
+      data-path="api/v1/patients/update"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-patients-update', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-patients-update"
+                    onclick="tryItOut('POSTapi-v1-patients-update');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-patients-update"
+                    onclick="cancelTryOut('POSTapi-v1-patients-update');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-patients-update" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/patients/update</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-patients-update" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-patients-update"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-POSTapi-v1-auth-login-surgeon">POST api/v1/auth/login/surgeon</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-auth-login-surgeon">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/auth/login/surgeon"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/auth/login/surgeon',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/auth/login/surgeon'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-auth-login-surgeon">
+</span>
+<span id="execution-results-POSTapi-v1-auth-login-surgeon" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-auth-login-surgeon"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-auth-login-surgeon"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-auth-login-surgeon" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-auth-login-surgeon"></code></pre>
+</span>
+<form id="form-POSTapi-v1-auth-login-surgeon" data-method="POST"
+      data-path="api/v1/auth/login/surgeon"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-auth-login-surgeon', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-auth-login-surgeon"
+                    onclick="tryItOut('POSTapi-v1-auth-login-surgeon');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-auth-login-surgeon"
+                    onclick="cancelTryOut('POSTapi-v1-auth-login-surgeon');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-auth-login-surgeon" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/auth/login/surgeon</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-auth-login-surgeon" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-auth-login-surgeon"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-POSTapi-v1-patients-store">POST api/v1/patients/store</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-patients-store">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/patients/store"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/patients/store',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/patients/store'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-patients-store">
+</span>
+<span id="execution-results-POSTapi-v1-patients-store" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-patients-store"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-patients-store"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-patients-store" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-patients-store"></code></pre>
+</span>
+<form id="form-POSTapi-v1-patients-store" data-method="POST"
+      data-path="api/v1/patients/store"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-patients-store', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-patients-store"
+                    onclick="tryItOut('POSTapi-v1-patients-store');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-patients-store"
+                    onclick="cancelTryOut('POSTapi-v1-patients-store');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-patients-store" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/patients/store</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-patients-store" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-patients-store"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-GETapi-v1-patients">GET api/v1/patients</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-patients">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/patients"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;get(
+    'http://localhost:8000/api/v1/patients',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/patients'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-GETapi-v1-patients">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary>
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre>
+        </details>         <pre>
+
+<code class="language-json">{
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;title&quot;: &quot;OK&quot;,
+    &quot;message&quot;: null,
+    &quot;data&quot;: {
+        &quot;patients&quot;: []
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-patients" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-patients"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-patients"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-patients" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-patients"></code></pre>
+</span>
+<form id="form-GETapi-v1-patients" data-method="GET"
+      data-path="api/v1/patients"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-patients', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-patients"
+                    onclick="tryItOut('GETapi-v1-patients');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-patients"
+                    onclick="cancelTryOut('GETapi-v1-patients');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-patients" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/patients</code></b>
+        </p>
+                <p>
+            <label id="auth-GETapi-v1-patients" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="GETapi-v1-patients"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-POSTapi-v1-auth-login-secretary">POST api/v1/auth/login/secretary</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-auth-login-secretary">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/auth/login/secretary"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/auth/login/secretary',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/auth/login/secretary'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-auth-login-secretary">
+</span>
+<span id="execution-results-POSTapi-v1-auth-login-secretary" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-auth-login-secretary"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-auth-login-secretary"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-auth-login-secretary" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-auth-login-secretary"></code></pre>
+</span>
+<form id="form-POSTapi-v1-auth-login-secretary" data-method="POST"
+      data-path="api/v1/auth/login/secretary"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-auth-login-secretary', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-auth-login-secretary"
+                    onclick="tryItOut('POSTapi-v1-auth-login-secretary');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-auth-login-secretary"
+                    onclick="cancelTryOut('POSTapi-v1-auth-login-secretary');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-auth-login-secretary" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/auth/login/secretary</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-auth-login-secretary" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-auth-login-secretary"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+            <h2 id="endpoints-POSTapi-v1-surgeon-teams-update">POST api/v1/surgeon-teams/update</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-surgeon-teams-update">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/surgeon-teams/update"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/surgeon-teams/update',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/surgeon-teams/update'
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-surgeon-teams-update">
+</span>
+<span id="execution-results-POSTapi-v1-surgeon-teams-update" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-surgeon-teams-update"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-surgeon-teams-update"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-surgeon-teams-update" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-surgeon-teams-update"></code></pre>
+</span>
+<form id="form-POSTapi-v1-surgeon-teams-update" data-method="POST"
+      data-path="api/v1/surgeon-teams/update"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-surgeon-teams-update', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-surgeon-teams-update"
+                    onclick="tryItOut('POSTapi-v1-surgeon-teams-update');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-surgeon-teams-update"
+                    onclick="cancelTryOut('POSTapi-v1-surgeon-teams-update');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-surgeon-teams-update" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/surgeon-teams/update</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-surgeon-teams-update" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-surgeon-teams-update"
+                                                                data-component="header"></label>
+        </p>
+                </form>
+
+        <h1 id="pavilion-requests">Pavilion Requests</h1>
+
+    
+
+            <h2 id="pavilion-requests-POSTapi-v1-pavilion-requests-verification-discount-anesthesia">Discount Anesthesia</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Returns total of anesthesia discount from surgeries ids, If everything is okay, you'll get a 200 OK response.</p>
+
+<span id="example-requests-POSTapi-v1-pavilion-requests-verification-discount-anesthesia">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/verification/discount-anesthesia"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "surgeries_ids": [
+        3
+    ]
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/pavilion-requests/verification/discount-anesthesia',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'surgeries_ids' =&gt; [
+                3,
+            ],
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/verification/discount-anesthesia'
+payload = {
+    "surgeries_ids": [
+        3
+    ]
+}
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers, json=payload)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-pavilion-requests-verification-discount-anesthesia">
+</span>
+<span id="execution-results-POSTapi-v1-pavilion-requests-verification-discount-anesthesia" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-pavilion-requests-verification-discount-anesthesia"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-pavilion-requests-verification-discount-anesthesia"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-pavilion-requests-verification-discount-anesthesia" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-pavilion-requests-verification-discount-anesthesia"></code></pre>
+</span>
+<form id="form-POSTapi-v1-pavilion-requests-verification-discount-anesthesia" data-method="POST"
+      data-path="api/v1/pavilion-requests/verification/discount-anesthesia"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-pavilion-requests-verification-discount-anesthesia', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-pavilion-requests-verification-discount-anesthesia"
+                    onclick="tryItOut('POSTapi-v1-pavilion-requests-verification-discount-anesthesia');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-pavilion-requests-verification-discount-anesthesia"
+                    onclick="cancelTryOut('POSTapi-v1-pavilion-requests-verification-discount-anesthesia');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-pavilion-requests-verification-discount-anesthesia" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/pavilion-requests/verification/discount-anesthesia</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-pavilion-requests-verification-discount-anesthesia" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-anesthesia"
+                                                                data-component="header"></label>
+        </p>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <p>
+            <b><code>surgeries_ids</code></b>&nbsp;&nbsp;<small>integer[]</small>     <i>optional</i> &nbsp;
+                <input type="number"
+               name="surgeries_ids.0"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-anesthesia"
+               data-component="body" hidden>
+        <input type="number"
+               name="surgeries_ids.1"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-anesthesia"
+               data-component="body" hidden>
+    <br>
+<p>The arrays of ids of surgeries.</p>
+        </p>
+        </form>
+
+            <h2 id="pavilion-requests-POSTapi-v1-pavilion-requests-verification-discount-room">Discount Room</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Returns total of room discount from surgeries ids and room type, If everything is okay, you'll get a 200 OK response.</p>
+
+<span id="example-requests-POSTapi-v1-pavilion-requests-verification-discount-room">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/verification/discount-room"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "surgeries_ids": [
+        20
+    ],
+    "room_type": "doloremque"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/pavilion-requests/verification/discount-room',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'surgeries_ids' =&gt; [
+                20,
+            ],
+            'room_type' =&gt; 'doloremque',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/verification/discount-room'
+payload = {
+    "surgeries_ids": [
+        20
+    ],
+    "room_type": "doloremque"
+}
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers, json=payload)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-pavilion-requests-verification-discount-room">
+</span>
+<span id="execution-results-POSTapi-v1-pavilion-requests-verification-discount-room" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-pavilion-requests-verification-discount-room"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-pavilion-requests-verification-discount-room"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-pavilion-requests-verification-discount-room" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-pavilion-requests-verification-discount-room"></code></pre>
+</span>
+<form id="form-POSTapi-v1-pavilion-requests-verification-discount-room" data-method="POST"
+      data-path="api/v1/pavilion-requests/verification/discount-room"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-pavilion-requests-verification-discount-room', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-pavilion-requests-verification-discount-room"
+                    onclick="tryItOut('POSTapi-v1-pavilion-requests-verification-discount-room');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-pavilion-requests-verification-discount-room"
+                    onclick="cancelTryOut('POSTapi-v1-pavilion-requests-verification-discount-room');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-pavilion-requests-verification-discount-room" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/pavilion-requests/verification/discount-room</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-pavilion-requests-verification-discount-room" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-room"
+                                                                data-component="header"></label>
+        </p>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <p>
+            <b><code>surgeries_ids</code></b>&nbsp;&nbsp;<small>integer[]</small>     <i>optional</i> &nbsp;
+                <input type="number"
+               name="surgeries_ids.0"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-room"
+               data-component="body" hidden>
+        <input type="number"
+               name="surgeries_ids.1"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-room"
+               data-component="body" hidden>
+    <br>
+<p>The arrays of ids of surgeries.</p>
+        </p>
+                <p>
+            <b><code>room_type</code></b>&nbsp;&nbsp;<small>Can</small>     <i>optional</i> &nbsp;
+                <input type="text"
+               name="room_type"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-room"
+               value="doloremque"
+               data-component="body" hidden>
+    <br>
+<p>be INDIVIDUAL or SHARED.</p>
+        </p>
+        </form>
+
+            <h2 id="pavilion-requests-POSTapi-v1-pavilion-requests-verification-discount-ambulatory">Discount Ambulatory</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Returns total of ambulatory discount from surgeries ids, If everything is okay, you'll get a 200 OK response.</p>
+
+<span id="example-requests-POSTapi-v1-pavilion-requests-verification-discount-ambulatory">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/verification/discount-ambulatory"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "surgeries_ids": [
+        4
+    ]
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/pavilion-requests/verification/discount-ambulatory',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'surgeries_ids' =&gt; [
+                4,
+            ],
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/verification/discount-ambulatory'
+payload = {
+    "surgeries_ids": [
+        4
+    ]
+}
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers, json=payload)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-pavilion-requests-verification-discount-ambulatory">
+</span>
+<span id="execution-results-POSTapi-v1-pavilion-requests-verification-discount-ambulatory" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-pavilion-requests-verification-discount-ambulatory"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-pavilion-requests-verification-discount-ambulatory"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-pavilion-requests-verification-discount-ambulatory" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-pavilion-requests-verification-discount-ambulatory"></code></pre>
+</span>
+<form id="form-POSTapi-v1-pavilion-requests-verification-discount-ambulatory" data-method="POST"
+      data-path="api/v1/pavilion-requests/verification/discount-ambulatory"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-pavilion-requests-verification-discount-ambulatory', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-pavilion-requests-verification-discount-ambulatory"
+                    onclick="tryItOut('POSTapi-v1-pavilion-requests-verification-discount-ambulatory');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-pavilion-requests-verification-discount-ambulatory"
+                    onclick="cancelTryOut('POSTapi-v1-pavilion-requests-verification-discount-ambulatory');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-pavilion-requests-verification-discount-ambulatory" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/pavilion-requests/verification/discount-ambulatory</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-pavilion-requests-verification-discount-ambulatory" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-ambulatory"
+                                                                data-component="header"></label>
+        </p>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <p>
+            <b><code>surgeries_ids</code></b>&nbsp;&nbsp;<small>integer[]</small>     <i>optional</i> &nbsp;
+                <input type="number"
+               name="surgeries_ids.0"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-ambulatory"
+               data-component="body" hidden>
+        <input type="number"
+               name="surgeries_ids.1"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-discount-ambulatory"
+               data-component="body" hidden>
+    <br>
+<p>The arrays of ids of surgeries.</p>
+        </p>
+        </form>
+
+            <h2 id="pavilion-requests-POSTapi-v1-pavilion-requests-verification-totals">Totals</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Returns total of all operations from surgeries, If everything is okay, you'll get a 200 OK response.</p>
+
+<span id="example-requests-POSTapi-v1-pavilion-requests-verification-totals">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/verification/totals"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "surgeries_ids": [
+        7
+    ],
+    "require_anesthesia": false,
+    "is_ambulatory": true,
+    "room_type": "velit"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/pavilion-requests/verification/totals',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'surgeries_ids' =&gt; [
+                7,
+            ],
+            'require_anesthesia' =&gt; false,
+            'is_ambulatory' =&gt; true,
+            'room_type' =&gt; 'velit',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/verification/totals'
+payload = {
+    "surgeries_ids": [
+        7
+    ],
+    "require_anesthesia": false,
+    "is_ambulatory": true,
+    "room_type": "velit"
+}
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers, json=payload)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-pavilion-requests-verification-totals">
+</span>
+<span id="execution-results-POSTapi-v1-pavilion-requests-verification-totals" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-pavilion-requests-verification-totals"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-pavilion-requests-verification-totals"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-pavilion-requests-verification-totals" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-pavilion-requests-verification-totals"></code></pre>
+</span>
+<form id="form-POSTapi-v1-pavilion-requests-verification-totals" data-method="POST"
+      data-path="api/v1/pavilion-requests/verification/totals"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-pavilion-requests-verification-totals', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-pavilion-requests-verification-totals"
+                    onclick="tryItOut('POSTapi-v1-pavilion-requests-verification-totals');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-pavilion-requests-verification-totals"
+                    onclick="cancelTryOut('POSTapi-v1-pavilion-requests-verification-totals');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-pavilion-requests-verification-totals" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/pavilion-requests/verification/totals</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-pavilion-requests-verification-totals" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-pavilion-requests-verification-totals"
+                                                                data-component="header"></label>
+        </p>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <p>
+            <b><code>surgeries_ids</code></b>&nbsp;&nbsp;<small>integer[]</small>  &nbsp;
+                <input type="number"
+               name="surgeries_ids.0"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-totals"
+               data-component="body" hidden>
+        <input type="number"
+               name="surgeries_ids.1"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-totals"
+               data-component="body" hidden>
+    <br>
+<p>The arrays of ids of surgeries.</p>
+        </p>
+                <p>
+            <b><code>require_anesthesia</code></b>&nbsp;&nbsp;<small>boolean</small>  &nbsp;
+                <label data-endpoint="POSTapi-v1-pavilion-requests-verification-totals" hidden>
+            <input type="radio" name="require_anesthesia"
+                   value="true"
+                   data-endpoint="POSTapi-v1-pavilion-requests-verification-totals"
+                   data-component="body"
+            >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-v1-pavilion-requests-verification-totals" hidden>
+            <input type="radio" name="require_anesthesia"
+                   value="false"
+                   data-endpoint="POSTapi-v1-pavilion-requests-verification-totals"
+                   data-component="body"
+            >
+            <code>false</code>
+        </label>
+    <br>
+<p>If require anesthesia.</p>
+        </p>
+                <p>
+            <b><code>is_ambulatory</code></b>&nbsp;&nbsp;<small>boolean</small>  &nbsp;
+                <label data-endpoint="POSTapi-v1-pavilion-requests-verification-totals" hidden>
+            <input type="radio" name="is_ambulatory"
+                   value="true"
+                   data-endpoint="POSTapi-v1-pavilion-requests-verification-totals"
+                   data-component="body"
+            >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-v1-pavilion-requests-verification-totals" hidden>
+            <input type="radio" name="is_ambulatory"
+                   value="false"
+                   data-endpoint="POSTapi-v1-pavilion-requests-verification-totals"
+                   data-component="body"
+            >
+            <code>false</code>
+        </label>
+    <br>
+<p>If is hospitalized.</p>
+        </p>
+                <p>
+            <b><code>room_type</code></b>&nbsp;&nbsp;<small>string</small>     <i>optional</i> &nbsp;
+                <input type="text"
+               name="room_type"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-totals"
+               value="velit"
+               data-component="body" hidden>
+    <br>
+<p>optional Can be INDIVIDUAL or SHARED.</p>
+        </p>
+        </form>
+
+            <h2 id="pavilion-requests-POSTapi-v1-pavilion-requests-verification-calculate-time-box">Calculate Time Boxes</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Returns total of the time boxes, If everything is okay, you'll get a 200 OK response.</p>
+
+<span id="example-requests-POSTapi-v1-pavilion-requests-verification-calculate-time-box">
+<blockquote>Example request:</blockquote>
+
+
+<pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/pavilion-requests/verification/calculate-time-box"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "surgeries_ids": [
+        11
+    ]
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre>
+
+<pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$response = $client-&gt;post(
+    'http://localhost:8000/api/v1/pavilion-requests/verification/calculate-time-box',
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {YOUR_AUTH_KEY}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'surgeries_ids' =&gt; [
+                11,
+            ],
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre>
+
+<pre><code class="language-python">import requests
+import json
+
+url = 'http://localhost:8000/api/v1/pavilion-requests/verification/calculate-time-box'
+payload = {
+    "surgeries_ids": [
+        11
+    ]
+}
+headers = {
+  'Authorization': 'Bearer {YOUR_AUTH_KEY}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('POST', url, headers=headers, json=payload)
+response.json()</code></pre>
+</span>
+
+<span id="example-responses-POSTapi-v1-pavilion-requests-verification-calculate-time-box">
+</span>
+<span id="execution-results-POSTapi-v1-pavilion-requests-verification-calculate-time-box" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-pavilion-requests-verification-calculate-time-box"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-pavilion-requests-verification-calculate-time-box"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-pavilion-requests-verification-calculate-time-box" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-pavilion-requests-verification-calculate-time-box"></code></pre>
+</span>
+<form id="form-POSTapi-v1-pavilion-requests-verification-calculate-time-box" data-method="POST"
+      data-path="api/v1/pavilion-requests/verification/calculate-time-box"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      data-headers='{"Authorization":"Bearer {YOUR_AUTH_KEY}","Content-Type":"application\/json","Accept":"application\/json"}'
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-pavilion-requests-verification-calculate-time-box', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-pavilion-requests-verification-calculate-time-box"
+                    onclick="tryItOut('POSTapi-v1-pavilion-requests-verification-calculate-time-box');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-pavilion-requests-verification-calculate-time-box"
+                    onclick="cancelTryOut('POSTapi-v1-pavilion-requests-verification-calculate-time-box');" hidden>Cancel
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-pavilion-requests-verification-calculate-time-box" hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/pavilion-requests/verification/calculate-time-box</code></b>
+        </p>
+                <p>
+            <label id="auth-POSTapi-v1-pavilion-requests-verification-calculate-time-box" hidden>Authorization header:
+                <b><code>Bearer </code></b><input type="text"
+                                                                name="Authorization"
+                                                                data-prefix="Bearer "
+                                                                data-endpoint="POSTapi-v1-pavilion-requests-verification-calculate-time-box"
+                                                                data-component="header"></label>
+        </p>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <p>
+            <b><code>surgeries_ids</code></b>&nbsp;&nbsp;<small>integer[]</small>  &nbsp;
+                <input type="number"
+               name="surgeries_ids.0"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-calculate-time-box"
+               data-component="body" hidden>
+        <input type="number"
+               name="surgeries_ids.1"
+               data-endpoint="POSTapi-v1-pavilion-requests-verification-calculate-time-box"
+               data-component="body" hidden>
+    <br>
+<p>The arrays of ids of surgeries.</p>
+        </p>
+        </form>
+
+    
+
+        
+    </div>
+    <div class="dark-box">
+                    <div class="lang-selector">
+                                    <a href="#" data-language-name="javascript">javascript</a>
+                                    <a href="#" data-language-name="php">php</a>
+                                    <a href="#" data-language-name="python">python</a>
+                            </div>
+            </div>
+</div>
+<script>
+    $(function () {
+        var exampleLanguages = ["javascript","php","python"];
+        setupLanguages(exampleLanguages);
+    });
+</script>
+</body>
+</html>

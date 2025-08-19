@@ -1,0 +1,46 @@
+﻿code;iso;name;time;time_block;price_ambulatory;price_individual_room;price_shared_room;price_anesthetist;combined_surgery;surgery_category_id
+1001;ISO-1001;Blefaroplastía inferior bilateral con anestesia general;1,5;1:30:00;700000;;;300000;;1
+1002;ISO-1002;Blefaroplastía superior bilateral con anestesia general;1,5;1:30:00;700000;;;300000;;1
+1003;ISO-1003;Blefaroplastía 4 parpados bilateral con anestesia general;2,5;2:30:00;950000;;;350000;;1
+1004;ISO-1004;Lifting completo;4,5;4:30:00;;1700000;1500000;600000;;1
+1005;ISO-1005;Minilifting;3;3:00:00;;1400000;1200000;450000;;1
+1006;ISO-1006;Lifting Cuello;3,5;3:30:00;950000;;;450000;;1
+1007;ISO-1007;Implante mentón;2;2:00:00;650000;;;300000;;1
+1008;ISO-1008;Rinoplastía;1,5;1:30:00;950000;;;375000;;1
+1009;ISO-1009;Rinoseptoplastía;2;2:00:00;1100000;;;375000;;1
+1010;ISO-1010;Otoplastía;2,5;2:30:00;600000;;;300000;;1
+1011;ISO-1011;Bolas Bichat;1,5;1:30:00;600000;;;250000;;1
+1012;ISO-1012;Lipoinyección Facial;1;1:00:00;600000;;;250000;;1
+2001;ISO-2001;Abdominoplastía;2,5;2:30:00;;1650000;1450000;400000;;2
+2002;ISO-2002;Abdominoplastía Flor de Lis;3;3:00:00;;1750000;1550000;450000;;2
+2003;ISO-2003;Abdominoplastía Circunferencial;4;4:00:00;;2700000;2500000;550000;;2
+2004;ISO-2004;Miniabdominoplastía;2,5;2:30:00;1150000;1550000;1350000;400000;;2
+2005;ISO-2005;Resección cicatriz abdominal;2,5;2:30:00;800000;;;250000;;2
+2006;ISO-2006;Corrección cicatriz;2;2:00:00;650000;;;250000;;2
+2007;ISO-2007;Ginecomastía (4);3;3:00:00;1100000;;;375000;;2
+2008;ISO-2008;Implante Glúteo;4;4:00:00;1000000;1400000;1200000;375000;;2
+2009;ISO-2009;Retiro Implante Glúteo;2,5;2:30:00;750000;;;250000;;2
+2010;ISO-2010;Lipectomía y/o Lifting de Muslos;2,5;2:30:00;1100000;;;375000;;2
+2011;ISO-2011;Lipectomía y/o Lifting de Brazos (Braqueoplastía);2,5;2:30:00;950000;;;375000;;2
+2012;ISO-2012;Implante Pantorrilla;3,5;3:30:00;900000;1300000;1100000;375000;;2
+2013;ISO-2013;Retiro Implante Pantorrilla;2,5;2:30:00;750000;;;300000;;2
+2014;ISO-2014;Hernia Umbilical en Abdominoplastía;1,5;1:30:00;390000;;;150000;;2
+2015;ISO-2015;Hernia Umbilical;1,5;1:30:00;950000;;;375000;;2
+2016;ISO-2016;Hernia Inguinal;1,5;1:30:00;950000;;;375000;;2
+2017;ISO-2017;Lipoinyección Grasa Glútea en Lipoaspiración;2;2:00:00;200000;;;0;;2
+3001;ISO-3001;Liposucción Menor;1,5;1:30:00;800000;;;300000;;3
+3002;ISO-3002;Liposucción Mediana;2,5;2:30:00;1000000;1400000;1200000;375000;;3
+3003;ISO-3003;Liposucción Mayor;3,5;3:30:00;1200000;1600000;1400000;425000;;3
+3004;ISO-3004;Liposucción de Papada o axila o rodillas (cirugía única);1;1:00:00;700000;;;300000;;3
+3005;ISO-3005;Liposucción de Muslos (cirugía única);2;2:00:00;800000;;;300000;;3
+3006;ISO-3006;Liposucción de Brazos (cirugía única);1,5;1:30:00;750000;;;300000;;3
+4001;ISO-4001;Implante de prótesis mamarias;2;2:00:00;900000;1300000;1100000;300000;;4
+4002;ISO-4002;Pexia mamaria (2) (4);2,5;2:30:00;1100000;1500000;1300000;375000;;4
+4003;ISO-4003;Reducción mamaria (4);3;3:00:00;;1600000;1400000;450000;;4
+4004;ISO-4004;Recambio de prótesis mamarias (4);2,5;2:30:00;900000;1300000;1100000;300000;;4
+4005;ISO-4005;Retiro de prótesis mamaria;2;2:00:00;800000;;;250000;;4
+2001;ISO-2001;Abdominoplastía + Liposucción Menor;4;4:00:00;;1850000;1650000;450000;;5
+2002;ISO-2002;Abdominoplastía + Liposucción Mediana;5;5:00:00;;2400000;2200000;550000;;5
+2003;ISO-2003;Abdominoplastía + Liposucción Mayor;6;6:00:00;;2475000;2275000;650000;;5
+6001;ISO-6001;Nevus o Lunares (4);1;1:00:00;300000;;;;;6
+6002;ISO-6002;Segundo día de hospitalización;24;0:00:00;300000;;;;;6
